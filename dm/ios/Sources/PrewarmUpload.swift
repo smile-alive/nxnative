@@ -275,8 +275,8 @@ struct PrewarmUploadSetting: View {
         if PrewarmUpload.available {
             Toggle(isOn: Binding(get: { enabled }, set: { PrewarmUpload.setEnabled($0) })) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(PrewarmUpload.label)
-                    Text(PrewarmUpload.detail).font(.caption).foregroundStyle(.secondary)
+                    Text(LocalizedStringKey(PrewarmUpload.label))
+                    Text(LocalizedStringKey(PrewarmUpload.detail)).font(.caption).foregroundStyle(.secondary)
                 }
             }
         }
@@ -348,8 +348,8 @@ enum PrewarmManifestUpdate {
     static func installedSummary(file: URL? = destinationFile, defaults: UserDefaults = .standard) -> String? {
         guard let file, FileManager.default.fileExists(atPath: file.path) else { return nil }
         let count = defaults.integer(forKey: rowsKey)
-        if count > 0 { return "Downloaded list active (\(count.formatted()) pipelines)." }
-        return "Downloaded prewarm list active."
+        if count > 0 { return String(localized: "Downloaded list active (\(count.formatted()) pipelines).") }
+        return String(localized: "Downloaded prewarm list active.")
     }
 
     /// Inflate a single- or multi-member gzip stream with a strict upper bound on uncompressed bytes.
@@ -466,7 +466,7 @@ enum PrewarmManifestUpdate {
     static func update(url: URL? = sourceURL, destination: URL? = destinationFile, defaults: UserDefaults = .standard,
                        session: URLSession? = nil, completion: @escaping (Result) -> Void) {
         guard let url, let destination else {
-            DispatchQueue.main.async { completion(.failed("Prewarm list location is unavailable.")) }
+            DispatchQueue.main.async { completion(.failed(String(localized: "Prewarm list location is unavailable."))) }
             return
         }
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
@@ -498,16 +498,16 @@ enum PrewarmManifestUpdate {
                             defaults.set(count, forKey: rowsKey)
                             result = .updated(pipelines: count)
                         } catch {
-                            result = .failed("Could not save prewarm list: \(error.localizedDescription)")
+                            result = .failed(String(localized: "Could not save prewarm list: \(error.localizedDescription)"))
                         }
                     } else {
-                        result = .failed("Downloaded file is not a valid prewarm list.")
+                        result = .failed(String(localized: "Downloaded file is not a valid prewarm list."))
                     }
                 default:
-                    result = .failed("Server returned HTTP \(http.statusCode).")
+                    result = .failed(String(localized: "Server returned HTTP \(String(http.statusCode))."))
                 }
             } else {
-                result = .failed("Unexpected server response.")
+                result = .failed(String(localized: "Unexpected server response."))
             }
             DispatchQueue.main.async { completion(result) }
         }.resume()
@@ -516,26 +516,27 @@ enum PrewarmManifestUpdate {
 
 struct PrewarmManifestSetting: View {
     @State private var updating = false
-    @State private var status = PrewarmManifestUpdate.installedSummary() ?? PrewarmManifestUpdate.defaultDetail
+    @State private var status = PrewarmManifestUpdate.installedSummary() ?? Bundle.main.localizedString(
+        forKey: PrewarmManifestUpdate.defaultDetail, value: nil, table: nil)
 
     var body: some View {
         if PrewarmManifestUpdate.available {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 8) {
-                    Button(PrewarmManifestUpdate.label) {
+                    Button(LocalizedStringKey(PrewarmManifestUpdate.label)) {
                         updating = true
-                        status = "Checking GitHub…"
+                        status = String(localized: "Checking GitHub…")
                         PrewarmManifestUpdate.update { result in
                             updating = false
                             switch result {
                             case .updated(let n):
-                                status = "Updated (\(n.formatted()) pipelines). New pipelines prepare on next launch."
+                                status = String(localized: "Updated (\(n.formatted()) pipelines). New pipelines prepare on next launch.")
                             case .upToDate(let n):
-                                status = n > 0 ? "Already up to date (\(n.formatted()) pipelines)." : "Already up to date."
+                                status = n > 0 ? String(localized: "Already up to date (\(n.formatted()) pipelines).") : String(localized: "Already up to date.")
                             case .notFound:
-                                status = "No online prewarm list for this game yet."
+                                status = String(localized: "No online prewarm list for this game yet.")
                             case .failed(let message):
-                                status = "Update failed: \(message)"
+                                status = String(localized: "Update failed: \(message)")
                             }
                         }
                     }

@@ -12,13 +12,15 @@ struct SettingRow: View {
 
     private var locked: Bool { m.fixed.contains(s.env) }
     private var note: String {
-        guard locked else { return s.note }
-        return (s.note.isEmpty ? "" : s.note + " · ") + (m.fromLaunch.contains(s.env) ? "Set at launch" : "Set by an env file")
+        let detail = s.localizedNote
+        guard locked else { return detail }
+        let reason = m.fromLaunch.contains(s.env) ? String(localized: "Set at launch") : String(localized: "Set by an env file")
+        return detail.isEmpty ? reason : detail + " · " + reason
     }
 
     private var settingLabel: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(s.label)
+            Text(s.localizedLabel)
             if !note.isEmpty { Text(note).font(.footnote).foregroundStyle(.secondary) }
         }
     }
@@ -28,7 +30,9 @@ struct SettingRow: View {
             switch s.kind {
             case "choice":
                 Picker(selection: m.binding(s)) {
-                    ForEach(offeredOptions(s, current: m.values[s.env]), id: \.[0]) { Text($0[1]).tag($0[0]) }
+                    ForEach(offeredOptions(s, current: m.values[s.env]), id: \.[0]) {
+                        Text(s.localizedOption($0[0], label: $0[1])).tag($0[0])
+                    }
                 } label: {
                     settingLabel
                 }
@@ -45,7 +49,7 @@ struct SettingRow: View {
                         Slider(value: Binding(get: { s.validRangeValue(m.values[s.env] ?? s.def) ?? value },
                                               set: { m.values[s.env] = String(format: "%.2f", $0) }),
                                in: bounds, step: step)
-                            .accessibilityLabel(s.label)
+                            .accessibilityLabel(s.localizedLabel)
                             .accessibilityValue(label)
                     }
                 case .raw(let text):

@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import plistlib
 import shutil
 import subprocess
 import sys
@@ -46,6 +47,26 @@ class LauncherStorageTests(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             self.assertIn('launcher storage: 0 failed', r.stdout)
             self.assertNotIn('launcher: save sync:', r.stderr)
+
+            bundle = tmp / 'LauncherLocalization.app' / 'Contents'
+            resources = bundle / 'Resources'
+            resources.mkdir(parents=True)
+            binary = bundle / 'MacOS' / exe.name
+            binary.parent.mkdir()
+            shutil.copy2(exe, binary)
+            (bundle / 'Info.plist').write_bytes(plistlib.dumps({
+                'CFBundleExecutable': exe.name, 'CFBundlePackageType': 'APPL',
+                'CFBundleIdentifier': 'org.nxnative.launcher-localization-test', 'CFBundleDevelopmentRegion': 'en',
+            }))
+            compiled = subprocess.run(['xcrun', 'xcstringstool', 'compile', str(REPO / 'dm/ios/Sources/Localizable.xcstrings'),
+                                       '--output-directory', str(resources)], capture_output=True, text=True, timeout=60)
+            self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
+            for preferred, expected in (('en', 'en'), ('zh-Hans', 'zh-Hans'), ('de', 'en')):
+                with self.subTest(preferred=preferred):
+                    r = subprocess.run([str(binary), str(tmp / 'launcher.json'), str(tmp / 'launcher_mac.json'),
+                                        '--check-localization', expected, '-AppleLanguages', f'({preferred})'],
+                                       capture_output=True, text=True, timeout=60)
+                    self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 
 if __name__ == '__main__':

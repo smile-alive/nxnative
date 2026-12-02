@@ -183,7 +183,10 @@ class LauncherSettingsTests(unittest.TestCase):
     def test_iphone_switches_only_on_the_iphone(self):   # the frame-rate counter and touch feedback are the iOS front end's (front_ios.m, DmGamepad.m)
         ios, mac = build(BOTW, 'nvn'), build(BOTW, 'nvn', 'mac')
         self.assertEqual(build(BOTW, 'nvn', 'ios').keys(), ios.keys())   # ios when unset
-        self.assertEqual(set(ios) - set(mac), {'DM_SHOW_FPS', 'DM_TOUCH_HAPTICS', 'DM_ROTATION'})
+        self.assertEqual(set(ios) - set(mac), {'DM_SHOW_FPS', 'DM_TOUCH_HAPTICS', 'DM_ROTATION', 'DM_MENU_BUTTON'})
+        menu = ios['DM_MENU_BUTTON']
+        self.assertEqual((menu['section'], menu['kind'], menu['default']), ('Controls', 'toggle', 'fade'))
+        self.assertEqual((menu['on'], menu['off']), ('fade', 'off'))
         self.assertIn('DM_RUMBLE', mac); self.assertIn('DM_METAL_HUD', mac)
         self.assertEqual(set(mac) - set(ios), {'DM_FULLSCREEN', 'DM_NVN_ANISO'})   # Mac-only Display mode and NVN texture filtering
         self.assertNotIn('DM_NVN_ANISO', build('0100535012974000', 'vulkan', 'mac'))
@@ -307,6 +310,31 @@ class LauncherSettingsTests(unittest.TestCase):
                         patch.object(settings.nacp, 'languages', return_value=['en-US']), self.assertRaises(SystemExit) as e:
                     settings.build(BOTW, tmp, Path(tmp) / 'control.nacp')
                 self.assertIn(why, str(e.exception))
+
+    def test_ios_translations_follow_the_english_settings(self):
+        """dm/ios/Sources/Localizable.xcstrings: each setting entry's comment is the English text it translates, so an edit to settings.tsv fails here until
+        the translation is checked; every row and option an iPhone can show has a Simplified Chinese translation (rows and options only the Mac shows need none)"""
+        catalog = json.loads((ROOT / 'dm/ios/Sources/Localizable.xcstrings').read_text(encoding='utf-8'))['strings']
+        english = {'setting.DM_LANG.note': settings.UNKNOWN_LANGUAGES, **{f'setting.DM_LANG.option.{c}': n for c, n in settings.nacp.LANGUAGES}}
+        required = set(english)
+        for _, (var, kind, values, _, cond, section, label, note, _) in settings.rows():
+            ios = 'platform:mac' not in cond.split('&') and cond != 'mac-mic'   # mac-mic holds on the Mac only (settings.py)
+            texts = [(f'setting.section.{section}', section, ios), (f'setting.{var}.label', label, ios)] + ([(f'setting.{var}.note', note, ios)] if note else [])
+            if kind == 'choice' and values != 'languages':
+                for o in values.split(','):
+                    option, _, only = o.partition('?')
+                    value, text = option.split('=', 1)
+                    texts.append((f'setting.{var}.option.{value}', text, ios and 'platform:mac' not in only.split('&')))
+            for key, text, shown in texts:
+                english[key] = text
+                if shown: required.add(key)
+        for key in sorted(required):
+            with self.subTest(key=key):
+                self.assertIn('zh-Hans', catalog.get(key, {}).get('localizations', {}), 'the iOS launcher shows this text untranslated')
+        for key, entry in catalog.items():
+            if key.startswith('setting.'):
+                with self.subTest(key=key):
+                    self.assertEqual(entry.get('comment'), english.get(key), 'the English text changed: check the translation, then update its comment')
 
 
 HDR_QUERY = '_ZN2nn2vi21QueryDisplayHdrStatusEPbPNS0_15HdrOutputFormatEPtPKNS0_7DisplayE'
