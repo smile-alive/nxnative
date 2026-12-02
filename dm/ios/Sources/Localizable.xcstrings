@@ -112,6 +112,17 @@
         }
       }
     },
+    "Controller layout": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手柄布局"
+          }
+        }
+      }
+    },
     "Could not save prewarm list: %@": {
       "localizations": {
         "zh-Hans": {
@@ -179,6 +190,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "可用内存"
+          }
+        }
+      }
+    },
+    "More settings on the start screen": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更多设置请在启动页修改"
           }
         }
       }
@@ -324,12 +346,45 @@
         }
       }
     },
+    "Set in env.txt": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "由 env.txt 指定"
+          }
+        }
+      }
+    },
     "Set by an env file": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "由 env.txt 指定"
+          }
+        }
+      }
+    },
+    "Take Screenshot": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "截图"
+          }
+        }
+      }
+    },
+    "Tap": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅触屏"
           }
         }
       }
@@ -585,6 +640,7 @@
       }
     },
     "setting.DM_DISPLAY_RES.label": {
+      "comment": "TV resolution",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -596,6 +652,7 @@
       }
     },
     "setting.DM_DISPLAY_RES.note": {
+      "comment": "Higher renders more pixels: slower and warmer.",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -607,6 +664,7 @@
       }
     },
     "setting.DM_DISPLAY_RES.option.1080": {
+      "comment": "1080p",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -618,6 +676,7 @@
       }
     },
     "setting.DM_DISPLAY_RES.option.1440": {
+      "comment": "1440p",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -629,6 +688,7 @@
       }
     },
     "setting.DM_DISPLAY_RES.option.2160": {
+      "comment": "4K",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -640,6 +700,7 @@
       }
     },
     "setting.DM_DISPLAY_RES.option.720": {
+      "comment": "720p",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -651,6 +712,7 @@
       }
     },
     "setting.DM_DISPLAY_RES.option.auto": {
+      "comment": "Automatic",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -662,6 +724,7 @@
       }
     },
     "setting.DM_DYNAMIC_RESOLUTION.label": {
+      "comment": "Dynamic resolution",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -673,6 +736,7 @@
       }
     },
     "setting.DM_DYNAMIC_RESOLUTION.note": {
+      "comment": "Lets the game lower its resolution under load. Turn off to keep full resolution for the selected console mode.",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -684,6 +748,7 @@
       }
     },
     "setting.DM_FPS_HOLD.label": {
+      "comment": "Hold frames when late",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -695,6 +760,7 @@
       }
     },
     "setting.DM_FPS_TARGET.label": {
+      "comment": "Frame rate",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -706,6 +772,7 @@
       }
     },
     "setting.DM_FPS_TARGET.option.120": {
+      "comment": "120 fps",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -717,6 +784,7 @@
       }
     },
     "setting.DM_FPS_TARGET.option.30": {
+      "comment": "30 fps",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -728,6 +796,7 @@
       }
     },
     "setting.DM_FPS_TARGET.option.40": {
+      "comment": "40 fps",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -739,6 +808,7 @@
       }
     },
     "setting.DM_FPS_TARGET.option.60": {
+      "comment": "60 fps",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -750,6 +820,7 @@
       }
     },
     "setting.DM_FRAMEGEN.label": {
+      "comment": "Frame generation",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -761,6 +832,7 @@
       }
     },
     "setting.DM_FRAMEGEN.note": {
+      "comment": "Shows 60 frames a second while the game draws 30 by synthesizing a frame between each two presents. Less work and heat than 60 fps, with more input delay than real 60; fast motion can smear.",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -772,6 +844,7 @@
       }
     },
     "setting.DM_HDR.label": {
+      "comment": "HDR",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -783,6 +856,7 @@
       }
     },
     "setting.DM_HDR.note": {
+      "comment": "Brighter picture on an HDR (EDR) screen. A brighter screen uses more power.",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -794,6 +868,7 @@
       }
     },
     "setting.DM_HDR.option.0": {
+      "comment": "Off",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -805,6 +880,7 @@
       }
     },
     "setting.DM_HDR.option.1": {
+      "comment": "BT.2446",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -816,6 +892,7 @@
       }
     },
     "setting.DM_HDR.option.2": {
+      "comment": "Game's HDR",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -827,6 +904,7 @@
       }
     },
     "setting.DM_LANG.label": {
+      "comment": "Game language",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -838,6 +916,7 @@
       }
     },
     "setting.DM_LANG.note": {
+      "comment": "This game's files do not list its languages, so some of these may not be in the game. It may then show another one.",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -849,6 +928,7 @@
       }
     },
     "setting.DM_LANG.option.de": {
+      "comment": "German",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -860,6 +940,7 @@
       }
     },
     "setting.DM_LANG.option.en-GB": {
+      "comment": "British English",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -871,6 +952,7 @@
       }
     },
     "setting.DM_LANG.option.en-US": {
+      "comment": "American English",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -882,6 +964,7 @@
       }
     },
     "setting.DM_LANG.option.es": {
+      "comment": "Spanish",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -893,6 +976,7 @@
       }
     },
     "setting.DM_LANG.option.es-419": {
+      "comment": "Latin American Spanish",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -904,6 +988,7 @@
       }
     },
     "setting.DM_LANG.option.fr": {
+      "comment": "French",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -915,6 +1000,7 @@
       }
     },
     "setting.DM_LANG.option.fr-CA": {
+      "comment": "Canadian French",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -926,6 +1012,7 @@
       }
     },
     "setting.DM_LANG.option.it": {
+      "comment": "Italian",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -937,6 +1024,7 @@
       }
     },
     "setting.DM_LANG.option.ja": {
+      "comment": "Japanese",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -948,6 +1036,7 @@
       }
     },
     "setting.DM_LANG.option.ko": {
+      "comment": "Korean",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -959,6 +1048,7 @@
       }
     },
     "setting.DM_LANG.option.nl": {
+      "comment": "Dutch",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -970,6 +1060,7 @@
       }
     },
     "setting.DM_LANG.option.pl": {
+      "comment": "Polish",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -981,6 +1072,7 @@
       }
     },
     "setting.DM_LANG.option.pt": {
+      "comment": "Portuguese",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -992,6 +1084,7 @@
       }
     },
     "setting.DM_LANG.option.pt-BR": {
+      "comment": "Brazilian Portuguese",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1003,6 +1096,7 @@
       }
     },
     "setting.DM_LANG.option.ru": {
+      "comment": "Russian",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1014,6 +1108,7 @@
       }
     },
     "setting.DM_LANG.option.th": {
+      "comment": "Thai",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1025,6 +1120,7 @@
       }
     },
     "setting.DM_LANG.option.zh-Hans": {
+      "comment": "Simplified Chinese",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1036,6 +1132,7 @@
       }
     },
     "setting.DM_LANG.option.zh-Hant": {
+      "comment": "Traditional Chinese",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1047,6 +1144,7 @@
       }
     },
     "setting.DM_MENU_BUTTON.label": {
+      "comment": "Menu button",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1058,6 +1156,7 @@
       }
     },
     "setting.DM_METAL_HUD.label": {
+      "comment": "Performance HUD",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1069,6 +1168,7 @@
       }
     },
     "setting.DM_NETWORK.label": {
+      "comment": "LAN play",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1080,6 +1180,7 @@
       }
     },
     "setting.DM_NETWORK.note": {
+      "comment": "Finds other players on the same Wi-Fi. For Ethernet, enter peer addresses. The system asks for local network access when this is turned on. If a player does not appear, add their address.",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1091,6 +1192,7 @@
       }
     },
     "setting.DM_NVN_ENC_THREAD.label": {
+      "comment": "Encode thread",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1102,6 +1204,7 @@
       }
     },
     "setting.DM_OPMODE.label": {
+      "comment": "Console mode",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1113,6 +1216,7 @@
       }
     },
     "setting.DM_OPMODE.option.0": {
+      "comment": "Handheld",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1124,6 +1228,7 @@
       }
     },
     "setting.DM_OPMODE.option.1": {
+      "comment": "Docked",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1135,6 +1240,7 @@
       }
     },
     "setting.DM_PAD_PRESS_TO_JOIN.label": {
+      "comment": "Press a button to join",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1146,6 +1252,7 @@
       }
     },
     "setting.DM_PICTURE_FIT.label": {
+      "comment": "Picture",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1157,6 +1264,7 @@
       }
     },
     "setting.DM_PICTURE_FIT.note": {
+      "comment": "Fill crops the game's 16:9 picture to cover the screen. Health bars, subtitles or maps near the edges can be cut off. A full-screen picture without cropping needs a patch for each game.",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1168,6 +1276,7 @@
       }
     },
     "setting.DM_PICTURE_FIT.option.fill": {
+      "comment": "Fill",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1179,6 +1288,7 @@
       }
     },
     "setting.DM_PICTURE_FIT.option.fit": {
+      "comment": "Fit",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1190,6 +1300,7 @@
       }
     },
     "setting.DM_PRESENT_SNAP.label": {
+      "comment": "Frame buffering",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1201,6 +1312,7 @@
       }
     },
     "setting.DM_PRESENT_SNAP.note": {
+      "comment": "Up to one frame more display latency.",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1212,6 +1324,7 @@
       }
     },
     "setting.DM_PRESENT_UPSCALE.label": {
+      "comment": "Upscaling",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1223,6 +1336,7 @@
       }
     },
     "setting.DM_PRESENT_UPSCALE.note": {
+      "comment": "Uses more GPU time and can increase heat.",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1234,6 +1348,7 @@
       }
     },
     "setting.DM_PRESENT_UPSCALE.option.metalfx": {
+      "comment": "MetalFX",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1245,6 +1360,7 @@
       }
     },
     "setting.DM_PRESENT_UPSCALE.option.off": {
+      "comment": "Standard",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1256,6 +1372,7 @@
       }
     },
     "setting.DM_PSO_MTL4.label": {
+      "comment": "Metal 4 pipelines",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1267,6 +1384,7 @@
       }
     },
     "setting.DM_PSO_MTL4.note": {
+      "comment": "Keeps a pipeline archive; uses more memory.",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1278,6 +1396,7 @@
       }
     },
     "setting.DM_PSO_PREBUILD.label": {
+      "comment": "Pipeline prebuild",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1289,6 +1408,7 @@
       }
     },
     "setting.DM_PSO_PREBUILD.note": {
+      "comment": "The first start waits a few minutes for it, once.",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1300,6 +1420,7 @@
       }
     },
     "setting.DM_RENDER_SCALE.label": {
+      "comment": "Render scale",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1311,6 +1432,7 @@
       }
     },
     "setting.DM_ROTATION.label": {
+      "comment": "Rotation",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1322,6 +1444,7 @@
       }
     },
     "setting.DM_ROTATION.option.auto": {
+      "comment": "Automatic",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1333,6 +1456,7 @@
       }
     },
     "setting.DM_ROTATION.option.landscape": {
+      "comment": "Landscape",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1344,6 +1468,7 @@
       }
     },
     "setting.DM_ROTATION.option.portrait": {
+      "comment": "Portrait",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1355,6 +1480,7 @@
       }
     },
     "setting.DM_RUMBLE.label": {
+      "comment": "Game rumble",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1366,6 +1492,7 @@
       }
     },
     "setting.DM_RUMBLE_GAIN.label": {
+      "comment": "Rumble strength",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1377,6 +1504,7 @@
       }
     },
     "setting.DM_RUMBLE_MIN.label": {
+      "comment": "Rumble cutoff",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1388,6 +1516,7 @@
       }
     },
     "setting.DM_SCREEN_ASPECT.label": {
+      "comment": "Picture shape",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1399,6 +1528,7 @@
       }
     },
     "setting.DM_SCREEN_ASPECT.note": {
+      "comment": "Taller shapes render more pixels and can increase GPU time and heat.",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1410,6 +1540,7 @@
       }
     },
     "setting.DM_SCREEN_ASPECT.option.0": {
+      "comment": "16:9 (Switch)",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1421,6 +1552,7 @@
       }
     },
     "setting.DM_SCREEN_ASPECT.option.1.43": {
+      "comment": "iPhone Duo screen (1.43:1)",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1432,6 +1564,7 @@
       }
     },
     "setting.DM_SCREEN_ASPECT.option.auto": {
+      "comment": "Match screen",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1443,6 +1576,7 @@
       }
     },
     "setting.DM_SHOW_FPS.label": {
+      "comment": "Frame-rate counter",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1454,6 +1588,7 @@
       }
     },
     "setting.DM_SW2.label": {
+      "comment": "Switch 2 controllers",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1465,6 +1600,7 @@
       }
     },
     "setting.DM_SW2.note": {
+      "comment": "Plays Joy-Con 2 and Pro Controller 2 over Bluetooth: hold Sync on one during the game to pair it (on iPhone and iPad, after each start). The system asks once for Bluetooth access.",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1476,6 +1612,7 @@
       }
     },
     "setting.DM_TOUCH_HAPTICS.label": {
+      "comment": "Touch feedback",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1487,6 +1624,7 @@
       }
     },
     "setting.DM_UPSCALER.label": {
+      "comment": "Game's upscaler",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1498,6 +1636,7 @@
       }
     },
     "setting.DM_UPSCALER.option.game": {
+      "comment": "Game's own",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1509,6 +1648,7 @@
       }
     },
     "setting.DM_UPSCALER.option.metalfx": {
+      "comment": "MetalFX",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1520,6 +1660,7 @@
       }
     },
     "setting.section.Controls": {
+      "comment": "Controls",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1531,6 +1672,7 @@
       }
     },
     "setting.section.Game": {
+      "comment": "Game",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
@@ -1542,6 +1684,7 @@
       }
     },
     "setting.section.Performance": {
+      "comment": "Performance",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {

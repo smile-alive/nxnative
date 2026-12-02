@@ -27,7 +27,11 @@ enum GameMenuText: Int, CaseIterable {
         return text.isEmpty ? label.english : text
     }
 
-    var text: String { Self.line(self, in: getenv("DM_GAME_MENU_TEXT").flatMap { String(validatingCString: $0) }) }
+    // A front end's DM_GAME_MENU_TEXT wins; otherwise the app's own localization, as on the start screen
+    var text: String {
+        let line = Self.line(self, in: getenv("DM_GAME_MENU_TEXT").flatMap { String(validatingCString: $0) })
+        return line == english ? localizedSettingText(english, fallback: english) : line
+    }
 }
 
 @_cdecl("dm_game_menu")
@@ -55,10 +59,10 @@ private func gameMenuItems() -> [UIMenuElement] {
     }
     if !placed { items.insert(UIMenu(options: .displayInline, children: [layout]), at: 0) }
     if PrewarmUpload.available {
-        let upload = UIAction(title: PrewarmUpload.label, state: PrewarmUpload.enabled ? .on : .off) { _ in
+        let upload = UIAction(title: localizedSettingText(PrewarmUpload.label, fallback: PrewarmUpload.label), state: PrewarmUpload.enabled ? .on : .off) { _ in
             PrewarmUpload.setEnabled(!PrewarmUpload.enabled)
         }
-        upload.subtitle = PrewarmUpload.detail
+        upload.subtitle = localizedSettingText(PrewarmUpload.detail, fallback: PrewarmUpload.detail)
         items.append(UIMenu(options: .displayInline, children: [upload]))
     }
     // First, above the layout and the settings: it is the one mid-game action a player reaches for often
@@ -72,12 +76,12 @@ private func gameMenuRow(_ m: LauncherModel, _ s: Setting) -> UIMenuElement {
     let attributes: UIMenuElement.Attributes = fixed ? .disabled : []
     func pick(_ v: String) { m.choose(s, v); _ = dm_setting_live(s.env, v) }
     if s.kind == "toggle" {
-        let a = UIAction(title: s.label, attributes: attributes, state: now == s.onValue ? .on : .off) { _ in pick(now == s.onValue ? s.offValue : s.onValue) }
+        let a = UIAction(title: s.localizedLabel, attributes: attributes, state: now == s.onValue ? .on : .off) { _ in pick(now == s.onValue ? s.offValue : s.onValue) }
         if fixed { a.subtitle = GameMenuText.fixedSetting.text }
         return a
     }
     let options = offeredOptions(s, current: now)
-    let current = options.first { $0[0] == now }?[1] ?? now
-    let actions = options.map { o in UIAction(title: o[1], attributes: attributes, state: o[0] == now ? .on : .off) { _ in pick(o[0]) } }
-    return UIMenu(title: s.label, subtitle: fixed ? "\(current) · \(GameMenuText.fixedSetting.text)" : nil, options: .singleSelection, children: actions)
+    let current = options.first { $0[0] == now }.map { s.localizedOption($0[0], label: $0[1]) } ?? now
+    let actions = options.map { o in UIAction(title: s.localizedOption(o[0], label: o[1]), attributes: attributes, state: o[0] == now ? .on : .off) { _ in pick(o[0]) } }
+    return UIMenu(title: s.localizedLabel, subtitle: fixed ? "\(current) · \(GameMenuText.fixedSetting.text)" : nil, options: .singleSelection, children: actions)
 }
