@@ -25,10 +25,10 @@ private struct CloudSavesSection: View {
             HStack {
                 Text("Cloud saves")
                 Spacer()
-                Text(folder.isEmpty ? "Off" : (folder as NSString).lastPathComponent)
+                Text(folder.isEmpty ? String(localized: "Off") : (folder as NSString).lastPathComponent)
                     .foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
             }
-            Button(folder.isEmpty ? "Choose a folder in iCloud Drive…" : "Choose a different folder…", action: choose)
+            Button(folder.isEmpty ? String(localized: "Choose a folder in iCloud Drive…") : String(localized: "Choose a different folder…"), action: choose)
                 .disabled(checking)
             if !folder.isEmpty {
                 Button("Turn off cloud saves", role: .destructive, action: clear)
@@ -36,7 +36,7 @@ private struct CloudSavesSection: View {
             }
         } footer: {
             Text(note.isEmpty
-                 ? "Choose a folder in iCloud Drive, and the same one in the Mac app's Cloud saves. The save comes in when the game starts and goes out after each save; a save that is replaced is kept in save-backups."
+                 ? String(localized: "launcher.cloud.folder.help", defaultValue: "Choose a folder in iCloud Drive, and the same one in the Mac app's Cloud saves. The save comes in when the game starts and goes out after each save; a save that is replaced is kept in save-backups.")
                  : note)
         }
     }
@@ -77,16 +77,16 @@ private struct LauncherView: View {
             switch result {
             case .success(let url):
                 if dm_store_cloud_saves(url) {
-                    cloudNote = "Saved. The game uses this folder when you press Play."
+                    cloudNote = String(localized: "Saved. The game uses this folder when you press Play.")
                     refreshCloudSaves()
                 } else {
-                    cloudNote = "That folder could not be remembered — try a different one."
+                    cloudNote = String(localized: "That folder could not be remembered — try a different one.")
                 }
             case .failure(let error):
                 let ns = error as NSError
                 if error is CancellationError || (ns.domain == NSCocoaErrorDomain && ns.code == NSUserCancelledError) { return }
                 fputs("launcher: cloud-save folder picker failed: \(error.localizedDescription)\n", stderr)
-                cloudNote = "That folder could not be opened — try a different one."
+                cloudNote = String(localized: "That folder could not be opened — try a different one.")
             }
         }
         .confirmationDialog(SaveSyncReport.chooseTitle, isPresented: isAsking(.choose), titleVisibility: .visible, presenting: report) { r in
@@ -126,7 +126,7 @@ private struct LauncherView: View {
         var stale: ObjCBool = false
         cloudFolder = dm_cloud_saves_path(&stale) ?? ""
         if stale.boolValue && cloudFolder.isEmpty {
-            cloudNote = "The folder you chose before is no longer readable. Please choose it again."
+            cloudNote = String(localized: "The folder you chose before is no longer readable. Please choose it again.")
         }
     }
 
@@ -137,7 +137,7 @@ private struct LauncherView: View {
                     .clipShape(RoundedRectangle(cornerRadius: size * 22 / 96))
                     .accessibilityHidden(true)
             }
-            Text((info("CFBundleDisplayName") as? String) ?? "Game")
+            Text((info("CFBundleDisplayName") as? String) ?? String(localized: "Game"))
                 .font(.title.weight(.bold)).multilineTextAlignment(.center)
             Text("Version \((info("CFBundleShortVersionString") as? String) ?? "")")
                 .font(.callout).foregroundStyle(.secondary)
@@ -150,7 +150,7 @@ private struct LauncherView: View {
             ForEach(m.sections, id: \.self) { section in
                 let rows = m.rows(in: section)
                 if !rows.isEmpty {
-                    Section(section) {
+                    Section(localizedSettingText("setting.section.\(section)", fallback: section)) {
                         ForEach(rows) { row in
                             SettingRow(s: row, m: m)
                             if row.env == "DM_NETWORK", m.values["DM_NETWORK"] == "lan" { LanPeersField(m: m) }

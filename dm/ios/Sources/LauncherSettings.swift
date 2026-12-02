@@ -2,6 +2,12 @@
 import Foundation
 import Combine
 
+func localizedSettingText(_ key: String, fallback: String) -> String {
+    let text = Bundle.main.localizedString(forKey: key, value: fallback, table: nil)
+    // Xcode's source-language catalog can contain the ID itself for translated-only entries.
+    return text == key ? fallback : text
+}
+
 struct Setting: Decodable, Identifiable {
     let env, kind, label, note, def: String
     let section: String?   // heading on the settings screen; absent in older bundles
@@ -14,6 +20,14 @@ struct Setting: Decodable, Identifiable {
     let on, off: String?   // toggle: the values the variable takes (1 / 0 when not given)
     var id: String { env }
     var sectionTitle: String { section ?? "Game" }
+    var localizedLabel: String { localizedSettingText("setting.\(env).label", fallback: label) }
+    var localizedNote: String {
+        guard !note.isEmpty else { return "" }
+        return localizedSettingText("setting.\(env).note", fallback: note)
+    }
+    func localizedOption(_ value: String, label: String) -> String {
+        localizedSettingText("setting.\(env).option.\(value)", fallback: label)
+    }
     var basic: Bool { level == "basic" }
     var onValue: String { on ?? "1" }
     var offValue: String { off ?? "0" }

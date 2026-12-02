@@ -46,6 +46,23 @@ private func gzipTest(_ text: String) -> Data {
         var failed = 0
         func expect(_ c: Bool, _ what: String) { print((c ? "PASS " : "FAIL ") + what); if !c { failed += 1 } }
         let file = try! JSONDecoder().decode(SettingsFile.self, from: Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1])))
+        if CommandLine.arguments.dropFirst(3).first == "--check-localization" {
+            let chinese = CommandLine.arguments[4] == "zh-Hans"
+            let console = file.settings.first { $0.env == "DM_OPMODE" }!
+            expect(String(localized: "Play") == (chinese ? "开始游戏" : "Play"), "fixed labels use the preferred language")
+            expect(localizedSettingText("setting.section.Controls", fallback: "Controls") == (chinese ? "操作" : "Controls"),
+                   "section headings use the preferred language")
+            expect(console.localizedLabel == (chinese ? "主机模式" : "Console mode"), "JSON setting labels are localized")
+            expect(console.localizedOption("0", label: "Handheld") == (chinese ? "掌机模式" : "Handheld"), "option values select the translation")
+            expect(console.accepts("0") && !console.accepts("掌机模式"), "localized labels do not change stored values")
+            expect(console.localizedNote.isEmpty && console.localizedOption("new", label: "New option") == "New option",
+                   "empty notes stay empty and unknown options show the packaged label")
+            let report = SaveSyncReport(line: "sync=1 cloud=-1 conflict=0")!
+            let message = report.unreadableMessage(here: "iPhone")
+            expect(message.contains(chinese ? "秒内未能返回" : "seconds") && message.contains("60") && message.contains("iPhone"),
+                   "the cloud warning localizes and preserves both placeholders")
+            exit(failed == 0 ? 0 : 1)
+        }
         let suite = "nxnative.launcher-test." + UUID().uuidString
         let d = UserDefaults(suiteName: suite)!
         defer { d.removePersistentDomain(forName: suite) }

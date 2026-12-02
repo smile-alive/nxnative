@@ -68,27 +68,33 @@ struct SaveSyncReport {
         if cloudDevice.hasPrefix("iPhone") { return "iPhone" }
         if cloudDevice.hasPrefix("iPad") { return "iPad" }
         if cloudDevice.contains("Mac") { return "Mac" }
-        return cloudDevice.isEmpty ? "another device" : cloudDevice
+        return cloudDevice.isEmpty ? String(localized: "another device") : cloudDevice
     }
 
     /// `here`: "iPhone" or "Mac"
-    func localLabel(here: String) -> String { "This \(here)'s: \(Self.when(localSaved)), \(Self.size(localSize))" }
-    var cloudLabel: String { "The \(cloudDeviceKind)'s in iCloud: \(Self.when(cloudSaved)), \(Self.size(cloudSize))" }
-    static let chooseTitle = "Which save do you want to play?"
-    func chooseMessage(here: String) -> String {
-        "Both this \(here)'s save and the one in iCloud changed since they were last the same. The newer one is not always the one with more progress: "
-            + "a new game saved a minute later is newer. The one you don't pick is kept in the save's backups folder."
+    func localLabel(here: String) -> String {
+        String(localized: "launcher.cloud.local.label", defaultValue: "This \(here)'s: \(Self.when(localSaved)), \(Self.size(localSize))")
     }
-    static let missingTitle = "No cloud save found"
+    var cloudLabel: String {
+        String(localized: "launcher.cloud.remote.label", defaultValue: "The \(cloudDeviceKind)'s in iCloud: \(Self.when(cloudSaved)), \(Self.size(cloudSize))")
+    }
+    static let chooseTitle = String(localized: "Which save do you want to play?")
+    func chooseMessage(here: String) -> String {
+        String(localized: "launcher.cloud.conflict.message",
+               defaultValue: "Both this \(here)'s save and the one in iCloud changed since they were last the same. The newer one is not always the one with more progress: a new game saved a minute later is newer. The one you don't pick is kept in the save's backups folder.")
+    }
+    static let missingTitle = String(localized: "No cloud save found")
     /// Short: on a landscape iPhone the dialog is a popover, and a longer text pushed the buttons out of view
     func missingMessage(here: String) -> String {
-        "This \(here) synced a save here before, but iCloud shows none now: not listed yet (often after choosing the folder again), or removed. "
-            + "Sending replaces any save iCloud has not shown yet."
+        String(localized: "launcher.cloud.missing.message",
+               defaultValue: "This \(here) synced a save here before, but iCloud shows none now: not listed yet (often after choosing the folder again), or removed. Sending replaces any save iCloud has not shown yet.")
     }
-    func sendLabel(here: String) -> String { "Send This \(here)'s Save" }
-    static let unreadableTitle = "The cloud save didn't come"
+    func sendLabel(here: String) -> String {
+        String(localized: "launcher.cloud.send.label", defaultValue: "Send This \(here)'s Save")
+    }
+    static let unreadableTitle = String(localized: "The cloud save didn't come")
     func unreadableMessage(here: String) -> String {
-        "iCloud didn't deliver this game's save in \(Self.waitMs / 1000) seconds. If you play this \(here)'s save now, it is not sent to iCloud "
-            + "until it has been compared with the cloud's at a later start."
+        String(localized: "launcher.cloud.unreadable.message",
+               defaultValue: "iCloud didn't deliver this game's save in \((Self.waitMs / 1000).formatted()) seconds. If you play this \(here)'s save now, it is not sent to iCloud until it has been compared with the cloud's at a later start.")
     }
 }

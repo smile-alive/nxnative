@@ -1,0 +1,1557 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Addresses of the other players, separated by commas, when they do not appear on their own. Each must be on this Wi-Fi or Ethernet.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果未自动发现其他玩家，请输入他们的 IP 地址，多个地址用逗号分隔。所有玩家须连接到同一 Wi-Fi 或以太网。"
+          }
+        }
+      }
+    },
+    "Already up to date (%@ pipelines).": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已是最新版本（%@ 条管线）。"
+          }
+        }
+      }
+    },
+    "Already up to date.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已是最新版本。"
+          }
+        }
+      }
+    },
+    "Brings back all settings this game was tested with.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复此游戏经过验证的默认设置。"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
+          }
+        }
+      }
+    },
+    "Checking GitHub…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查 GitHub…"
+          }
+        }
+      }
+    },
+    "Checking the cloud save…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查云存档…"
+          }
+        }
+      }
+    },
+    "Choose a different folder…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择其他文件夹…"
+          }
+        }
+      }
+    },
+    "Choose a folder in iCloud Drive…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 iCloud Drive 中选取文件夹…"
+          }
+        }
+      }
+    },
+    "Cloud saves": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "云存档"
+          }
+        }
+      }
+    },
+    "Contribute prewarm lists automatically": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动贡献预热列表"
+          }
+        }
+      }
+    },
+    "Could not save prewarm list: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法保存预热列表：%@"
+          }
+        }
+      }
+    },
+    "Download the latest community prewarm list from GitHub.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 GitHub 下载社区提供的最新预热列表。"
+          }
+        }
+      }
+    },
+    "Downloaded file is not a valid prewarm list.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载的文件不是有效的预热列表。"
+          }
+        }
+      }
+    },
+    "Downloaded list active (%@ pipelines).": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已启用下载的列表（%@ 条管线）。"
+          }
+        }
+      }
+    },
+    "Downloaded prewarm list active.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已启用下载的预热列表。"
+          }
+        }
+      }
+    },
+    "Game": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏"
+          }
+        }
+      }
+    },
+    "Memory available": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可用内存"
+          }
+        }
+      }
+    },
+    "No cloud save found": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到云存档"
+          }
+        }
+      }
+    },
+    "No online prewarm list for this game yet.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此游戏暂无在线预热列表。"
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
+        }
+      }
+    },
+    "Play": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始游戏"
+          }
+        }
+      }
+    },
+    "Play This iPhone's Save": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用此设备的存档"
+          }
+        }
+      }
+    },
+    "Play Without It": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳过云存档并开始"
+          }
+        }
+      }
+    },
+    "Play Without Sending": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始游戏，暂不上传"
+          }
+        }
+      }
+    },
+    "Players on this network": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "局域网玩家"
+          }
+        }
+      }
+    },
+    "Prewarm list location is unavailable.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法访问预热列表的位置。"
+          }
+        }
+      }
+    },
+    "Reset to tested defaults": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复已验证的默认设置"
+          }
+        }
+      }
+    },
+    "Saved. The game uses this folder when you press Play.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存。点击「开始游戏」后，会使用此文件夹。"
+          }
+        }
+      }
+    },
+    "Sends pso_user.tsv, the game title ID, and version to the nxnative inbox.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 pso_user.tsv、游戏 ID 和版本发送到 nxnative 的收集入口。"
+          }
+        }
+      }
+    },
+    "Server returned HTTP %@.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器返回 HTTP %@。"
+          }
+        }
+      }
+    },
+    "Set at launch": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "由启动参数指定"
+          }
+        }
+      }
+    },
+    "Set by an env file": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "由 env.txt 指定"
+          }
+        }
+      }
+    },
+    "That folder could not be opened — try a different one.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法打开该文件夹，请选择其他文件夹。"
+          }
+        }
+      }
+    },
+    "That folder could not be remembered — try a different one.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法保存该文件夹，请选择其他文件夹。"
+          }
+        }
+      }
+    },
+    "The cloud save didn't come": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取云存档"
+          }
+        }
+      }
+    },
+    "The folder you chose before is no longer readable. Please choose it again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取之前选择的文件夹，请重新选择。"
+          }
+        }
+      }
+    },
+    "Try Again": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重试"
+          }
+        }
+      }
+    },
+    "Turn off cloud saves": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭云存档"
+          }
+        }
+      }
+    },
+    "Unexpected server response.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器响应异常。"
+          }
+        }
+      }
+    },
+    "Update failed: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新失败：%@"
+          }
+        }
+      }
+    },
+    "Update prewarm list": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新预热列表"
+          }
+        }
+      }
+    },
+    "Updated (%@ pipelines). New pipelines prepare on next launch.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已更新（%@ 条管线）。新管线将在下次启动时预热。"
+          }
+        }
+      }
+    },
+    "Version %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 %@"
+          }
+        }
+      }
+    },
+    "Which save do you want to play?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要使用哪份存档？"
+          }
+        }
+      }
+    },
+    "another device": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他设备"
+          }
+        }
+      }
+    },
+    "launcher.cloud.conflict.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Both this %1$@'s save and the one in iCloud changed since they were last the same. The newer one is not always the one with more progress: a new game saved a minute later is newer. The one you don't pick is kept in the save's backups folder."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 %1$@ 上的存档和 iCloud 中的存档都已更改。保存时间较新的存档可能进度更少，例如刚开始的新游戏。未选中的存档会保留在备份文件夹中。"
+          }
+        }
+      }
+    },
+    "launcher.cloud.folder.help": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a folder in iCloud Drive, and the same one in the Mac app's Cloud saves. The save comes in when the game starts and goes out after each save; a save that is replaced is kept in save-backups."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 iCloud Drive 中选择一个文件夹，并在 Mac 应用的「云存档」中选择同一个文件夹。启动游戏时会读取云存档，每次保存后会同步。被替换的存档保存在 save-backups 中。"
+          }
+        }
+      }
+    },
+    "launcher.cloud.local.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This %1$@'s: %2$@, %3$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 %1$@ 上的存档：%2$@，%3$@"
+          }
+        }
+      }
+    },
+    "launcher.cloud.missing.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This %1$@ synced a save here before, but iCloud shows none now: not listed yet (often after choosing the folder again), or removed. Sending replaces any save iCloud has not shown yet."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 %1$@ 曾同步过存档，但 iCloud 目前未显示该存档。它可能尚未出现（例如刚重新选择了文件夹），也可能已被移除。上传本机存档会覆盖尚未显示的云存档。"
+          }
+        }
+      }
+    },
+    "launcher.cloud.remote.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The %1$@'s in iCloud: %2$@, %3$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 中来自 %1$@ 的存档：%2$@，%3$@"
+          }
+        }
+      }
+    },
+    "launcher.cloud.send.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send This %1$@'s Save"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上传此 %1$@ 的存档"
+          }
+        }
+      }
+    },
+    "launcher.cloud.unreadable.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud didn't deliver this game's save in %1$@ seconds. If you play this %2$@'s save now, it is not sent to iCloud until it has been compared with the cloud's at a later start."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 在 %1$@ 秒内未能返回此游戏的存档。如果现在使用此 %2$@ 上的存档，要等下次启动时与云存档比较后才会上传。"
+          }
+        }
+      }
+    },
+    "setting.DM_DISPLAY_RES.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "电视分辨率"
+          }
+        }
+      }
+    },
+    "setting.DM_DISPLAY_RES.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分辨率越高，渲染的像素越多，速度越慢，发热也会增加。"
+          }
+        }
+      }
+    },
+    "setting.DM_DISPLAY_RES.option.1080": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1080p"
+          }
+        }
+      }
+    },
+    "setting.DM_DISPLAY_RES.option.1440": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1440p"
+          }
+        }
+      }
+    },
+    "setting.DM_DISPLAY_RES.option.2160": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4K"
+          }
+        }
+      }
+    },
+    "setting.DM_DISPLAY_RES.option.720": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "720p"
+          }
+        }
+      }
+    },
+    "setting.DM_DISPLAY_RES.option.auto": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动"
+          }
+        }
+      }
+    },
+    "setting.DM_DYNAMIC_RESOLUTION.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "动态分辨率"
+          }
+        }
+      }
+    },
+    "setting.DM_DYNAMIC_RESOLUTION.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "负载过高时允许游戏降低分辨率。关闭后保持所选主机模式的完整分辨率。"
+          }
+        }
+      }
+    },
+    "setting.DM_FPS_HOLD.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "渲染延迟时保持上一帧"
+          }
+        }
+      }
+    },
+    "setting.DM_FPS_TARGET.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帧率"
+          }
+        }
+      }
+    },
+    "setting.DM_FPS_TARGET.option.120": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "120 FPS"
+          }
+        }
+      }
+    },
+    "setting.DM_FPS_TARGET.option.30": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 FPS"
+          }
+        }
+      }
+    },
+    "setting.DM_FPS_TARGET.option.40": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "40 FPS"
+          }
+        }
+      }
+    },
+    "setting.DM_FPS_TARGET.option.60": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "60 FPS"
+          }
+        }
+      }
+    },
+    "setting.DM_FRAMEGEN.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帧生成"
+          }
+        }
+      }
+    },
+    "setting.DM_FRAMEGEN.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏每秒渲染 30 帧，在相邻两帧之间插入一帧，以每秒 60 帧显示。比原生 60 FPS 更省资源、发热更少，但操作延迟更高，快速运动时可能出现拖影。"
+          }
+        }
+      }
+    },
+    "setting.DM_HDR.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HDR"
+          }
+        }
+      }
+    },
+    "setting.DM_HDR.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 HDR（EDR）屏幕上显示更亮的画面。提高亮度会增加耗电。"
+          }
+        }
+      }
+    },
+    "setting.DM_HDR.option.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
+        }
+      }
+    },
+    "setting.DM_HDR.option.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BT.2446"
+          }
+        }
+      }
+    },
+    "setting.DM_HDR.option.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏原生 HDR"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏语言"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏文件未列出支持的语言。部分选项可能无法使用，游戏可能会显示另一种语言。"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.option.de": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "德语"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.option.en-GB": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "英式英语"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.option.en-US": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "美式英语"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.option.es": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "西班牙语"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.option.es-419": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拉丁美洲西班牙语"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.option.fr": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "法语"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.option.fr-CA": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加拿大法语"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.option.it": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "意大利语"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.option.ja": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日语"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.option.ko": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "韩语"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.option.nl": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "荷兰语"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.option.pl": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "波兰语"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.option.pt": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "葡萄牙语"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.option.pt-BR": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "巴西葡萄牙语"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.option.ru": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "俄语"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.option.th": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "泰语"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.option.zh-Hans": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "简体中文"
+          }
+        }
+      }
+    },
+    "setting.DM_LANG.option.zh-Hant": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繁体中文"
+          }
+        }
+      }
+    },
+    "setting.DM_MENU_BUTTON.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "菜单按钮"
+          }
+        }
+      }
+    },
+    "setting.DM_METAL_HUD.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "性能 HUD"
+          }
+        }
+      }
+    },
+    "setting.DM_NETWORK.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "局域网联机"
+          }
+        }
+      }
+    },
+    "setting.DM_NETWORK.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在同一 Wi-Fi 中查找其他玩家。使用以太网时，请输入对方的 IP 地址。开启后系统会请求访问局域网。未找到玩家时，可手动添加其地址。"
+          }
+        }
+      }
+    },
+    "setting.DM_NVN_ENC_THREAD.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编码线程"
+          }
+        }
+      }
+    },
+    "setting.DM_OPMODE.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主机模式"
+          }
+        }
+      }
+    },
+    "setting.DM_OPMODE.option.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "掌机模式"
+          }
+        }
+      }
+    },
+    "setting.DM_OPMODE.option.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "底座模式"
+          }
+        }
+      }
+    },
+    "setting.DM_PAD_PRESS_TO_JOIN.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按键加入游戏"
+          }
+        }
+      }
+    },
+    "setting.DM_PICTURE_FIT.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面显示"
+          }
+        }
+      }
+    },
+    "setting.DM_PICTURE_FIT.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "铺满屏幕会裁切游戏的 16:9 画面，边缘的血条、字幕或地图可能被裁掉。要全屏显示且不裁切，游戏需要专门的补丁。"
+          }
+        }
+      }
+    },
+    "setting.DM_PICTURE_FIT.option.fill": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "铺满屏幕"
+          }
+        }
+      }
+    },
+    "setting.DM_PICTURE_FIT.option.fit": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完整显示"
+          }
+        }
+      }
+    },
+    "setting.DM_PRESENT_SNAP.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帧缓冲"
+          }
+        }
+      }
+    },
+    "setting.DM_PRESENT_SNAP.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最多增加一帧的显示延迟。"
+          }
+        }
+      }
+    },
+    "setting.DM_PRESENT_UPSCALE.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面放大"
+          }
+        }
+      }
+    },
+    "setting.DM_PRESENT_UPSCALE.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "占用更多 GPU 时间，可能增加发热。"
+          }
+        }
+      }
+    },
+    "setting.DM_PRESENT_UPSCALE.option.metalfx": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MetalFX"
+          }
+        }
+      }
+    },
+    "setting.DM_PRESENT_UPSCALE.option.off": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标准"
+          }
+        }
+      }
+    },
+    "setting.DM_PSO_MTL4.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metal 4 管线"
+          }
+        }
+      }
+    },
+    "setting.DM_PSO_MTL4.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保留管线归档，会占用更多内存。"
+          }
+        }
+      }
+    },
+    "setting.DM_PSO_PREBUILD.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预先构建管线"
+          }
+        }
+      }
+    },
+    "setting.DM_PSO_PREBUILD.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅在首次启动时需要等待几分钟。"
+          }
+        }
+      }
+    },
+    "setting.DM_RENDER_SCALE.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "渲染比例"
+          }
+        }
+      }
+    },
+    "setting.DM_ROTATION.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屏幕方向"
+          }
+        }
+      }
+    },
+    "setting.DM_ROTATION.option.auto": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动"
+          }
+        }
+      }
+    },
+    "setting.DM_ROTATION.option.landscape": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "横屏"
+          }
+        }
+      }
+    },
+    "setting.DM_ROTATION.option.portrait": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "竖屏"
+          }
+        }
+      }
+    },
+    "setting.DM_RUMBLE.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏振动"
+          }
+        }
+      }
+    },
+    "setting.DM_RUMBLE_GAIN.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "振动强度"
+          }
+        }
+      }
+    },
+    "setting.DM_RUMBLE_MIN.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "振动阈值"
+          }
+        }
+      }
+    },
+    "setting.DM_SCREEN_ASPECT.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面比例"
+          }
+        }
+      }
+    },
+    "setting.DM_SCREEN_ASPECT.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更高的画面会渲染更多像素，可能增加 GPU 时间和发热。"
+          }
+        }
+      }
+    },
+    "setting.DM_SCREEN_ASPECT.option.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "16:9 (Switch)"
+          }
+        }
+      }
+    },
+    "setting.DM_SCREEN_ASPECT.option.1.43": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Duo 屏幕 (1.43:1)"
+          }
+        }
+      }
+    },
+    "setting.DM_SCREEN_ASPECT.option.auto": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匹配屏幕"
+          }
+        }
+      }
+    },
+    "setting.DM_SHOW_FPS.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FPS 计数器"
+          }
+        }
+      }
+    },
+    "setting.DM_SW2.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch 2 手柄"
+          }
+        }
+      }
+    },
+    "setting.DM_SW2.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过蓝牙使用 Joy-Con 2 和 Pro Controller 2。游玩时长按手柄的 Sync 按钮配对。在 iPhone 和 iPad 上每次启动都需配对。系统会在首次使用时请求访问蓝牙。"
+          }
+        }
+      }
+    },
+    "setting.DM_TOUCH_HAPTICS.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "触控反馈"
+          }
+        }
+      }
+    },
+    "setting.DM_UPSCALER.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏内缩放方式"
+          }
+        }
+      }
+    },
+    "setting.DM_UPSCALER.option.game": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏自带"
+          }
+        }
+      }
+    },
+    "setting.DM_UPSCALER.option.metalfx": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MetalFX"
+          }
+        }
+      }
+    },
+    "setting.section.Controls": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作"
+          }
+        }
+      }
+    },
+    "setting.section.Game": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏"
+          }
+        }
+      }
+    },
+    "setting.section.Performance": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "性能"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
