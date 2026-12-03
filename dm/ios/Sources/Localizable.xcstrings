@@ -1335,6 +1335,42 @@
         }
       }
     },
+    "setting.DM_MENU_BUTTON.option.dim": {
+      "comment": "Dimmed",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "变暗"
+          }
+        }
+      }
+    },
+    "setting.DM_MENU_BUTTON.option.fade": {
+      "comment": "Auto-hide",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动隐藏"
+          }
+        }
+      }
+    },
+    "setting.DM_MENU_BUTTON.option.off": {
+      "comment": "Off",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
+        }
+      }
+    },
     "setting.DM_METAL_HUD.label": {
       "comment": "Performance HUD",
       "extractionState": "manual",
@@ -1907,6 +1943,102 @@
           "stringUnit": {
             "state": "translated",
             "value": "按每帧的实际耗时推进游戏。负载较高的场景可在 30 到 60 fps 之间运行。"
+          }
+        }
+      }
+    },
+    "setting.DM_VIEWPORT_CUSTOM.label": {
+      "comment": "Custom viewport",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义画面区域"
+          }
+        }
+      }
+    },
+    "setting.DM_VIEWPORT_CUSTOM.note": {
+      "comment": "Sizes and moves the landscape picture while keeping its shape and the touch controls in place.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "调整横屏画面的大小和位置，画面比例和触控按键的位置不变。"
+          }
+        }
+      }
+    },
+    "setting.DM_VIEWPORT_SCALE.label": {
+      "comment": "Picture size",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面大小"
+          }
+        }
+      }
+    },
+    "setting.DM_VIEWPORT_SCALE.note": {
+      "comment": "Relative to Fit, in landscape.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "横屏时相对于适应屏幕的大小。"
+          }
+        }
+      }
+    },
+    "setting.DM_VIEWPORT_X.label": {
+      "comment": "Horizontal position",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "水平位置"
+          }
+        }
+      }
+    },
+    "setting.DM_VIEWPORT_X.note": {
+      "comment": "Negative moves left; positive moves right.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "负值向左移，正值向右移。"
+          }
+        }
+      }
+    },
+    "setting.DM_VIEWPORT_Y.label": {
+      "comment": "Vertical position",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "垂直位置"
+          }
+        }
+      }
+    },
+    "setting.DM_VIEWPORT_Y.note": {
+      "comment": "Negative moves up; positive moves down.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "负值向上移，正值向下移。"
           }
         }
       }

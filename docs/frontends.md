@@ -100,7 +100,7 @@ Each app keeps the player's choices in its own preferences domain, its bundle ID
   4. saved choices;
   5. the bundle's tested defaults (`dm/launcher.json`, then the host's built-in fallbacks).
 - **Launch overrides are temporary.** A front end that starts the game with a variable in its environment overrides the saved choice for that start only. It writes the store only when the player means to keep the choice.
-- **`DM_SAVED_CHOICES=0`** (in the environment or an `env.txt`) starts with the tested defaults and leaves the saved choices as they are. **`DM_LAUNCHER=0`** skips the settings screen and applies the saved choices and `dm/launcher.json` defaults without writing the store. On iOS only an explicit `DM_MENU_BUTTON=off` in the environment or `env.txt` hides the gear when the launcher is skipped.
+- **`DM_SAVED_CHOICES=0`** (in the environment or an `env.txt`) starts with the tested defaults and leaves the saved choices as they are. **`DM_LAUNCHER=0`** only skips the settings screen (the iPhone's, or a Mac app's window): saved choices and `dm/launcher.json` defaults still apply in the same order without writing the store.
 - **A sandboxed front end** cannot write another app's preferences domain; this store is for front ends outside the App Sandbox, as NX2Apple is.
 
 ### The cloud saves folder
@@ -132,6 +132,7 @@ Cheats are files, not settings: the host (`dm/host/hle_cheats.c`) reads Atmosph√
 An app that links the host and the front end's game view into its own process (a launcher holding several games, say) has these hooks in `dm/host/front.h`. nxnative's own apps do not use them, so its tests and regression runs do not cover them. Each one is unset by default, and a hook must be set before the game starts.
 
 - **`front_progress_hook`**: draws the prepare step's progress ("Preparing shaders", "Preparing pipelines") instead of the front end's screen. With a window, it gets each call's title, done and total on the main thread; the title is `NULL` when the step ends.
+- **`front_message`**: a front end that replaces nxnative's Mac or iOS front end may implement it to show the error applet's dialog (`title`: the error code or heading; `text`: the game's message, both valid UTF-8 literal text), blocking the calling thread until the player closes it and returning `1`, or `-1` with no window / unable to present. Without it, `hle_err.c`'s weak default returns `-1` (log line only).
 - **`dm_set_game_image_header`** (iOS): names the image that carries the game's embedded sections (rewritten modules, packed NROs, and any embedded JIT image from `gen_embed.py`), when the app links them into a framework it `dlopen`s from its signed bundle instead of into the image that holds the host. Call it with that image's mach header before `dm_host_preload_start`; unset (or `NULL`), they are read from the image that holds the host (executable or framework). The host's own registration tables always come from the image that holds the host.
 
 A front end that replaces nxnative's own game view (`front_mac.m`, `front_ios.m`) and wants the [HDR](settings.md#hdr) setting (`DM_HDR=1` or `2`) to work implements two more functions of `dm/host/front.h`. Without them the graphics layer's weak defaults keep the SDR present, and vi reports SDR to the game.
