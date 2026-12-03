@@ -1,12 +1,52 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%lld changed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已更改 %lld 项"
+          }
+        }
+      }
+    },
+    "1 changed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已更改 1 项"
+          }
+        }
+      }
+    },
+    "About %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于「%@」"
+          }
+        }
+      }
+    },
     "Addresses of the other players, separated by commas, when they do not appear on their own. Each must be on this Wi-Fi or Ethernet.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "如果未自动发现其他玩家，请输入他们的 IP 地址，多个地址用逗号分隔。所有玩家须连接到同一 Wi-Fi 或以太网。"
+          }
+        }
+      }
+    },
+    "Advanced settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高级设置"
           }
         }
       }
@@ -31,12 +71,22 @@
         }
       }
     },
-    "Brings back all settings this game was tested with.": {
+    "Back": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "恢复此游戏经过验证的默认设置。"
+            "value": "返回"
+          }
+        }
+      }
+    },
+    "Back to game settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回游戏设置"
           }
         }
       }
@@ -47,6 +97,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "取消"
+          }
+        }
+      }
+    },
+    "Changed. Tested default: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已更改。已验证的默认值：%@"
+          }
+        }
+      }
+    },
+    "Change…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改…"
           }
         }
       }
@@ -71,7 +141,7 @@
         }
       }
     },
-    "Choose a different folder…": {
+    "Choose Another Folder…": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -81,12 +151,12 @@
         }
       }
     },
-    "Choose a folder in iCloud Drive…": {
+    "Choose Folder…": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 iCloud Drive 中选取文件夹…"
+            "value": "选择文件夹…"
           }
         }
       }
@@ -97,6 +167,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "云存档"
+          }
+        }
+      }
+    },
+    "Cloud saves enabled": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已启用云存档"
           }
         }
       }
@@ -129,6 +209,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法保存预热列表：%@"
+          }
+        }
+      }
+    },
+    "Custom LAN peer addresses set": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已设置局域网玩家地址"
           }
         }
       }
@@ -174,6 +264,26 @@
         }
       }
     },
+    "Env file": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "env 文件"
+          }
+        }
+      }
+    },
+    "Env files": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "env 文件"
+          }
+        }
+      }
+    },
     "Game": {
       "localizations": {
         "zh-Hans": {
@@ -205,6 +315,16 @@
         }
       }
     },
+    "Network": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网络"
+          }
+        }
+      }
+    },
     "No cloud save found": {
       "localizations": {
         "zh-Hans": {
@@ -231,6 +351,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "关闭"
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启"
+          }
+        }
+      }
+    },
+    "Opens advanced settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开高级设置"
+          }
+        }
+      }
+    },
+    "Packed into the app (dm/env.txt)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内置于 App（dm/env.txt）"
           }
         }
       }
@@ -295,7 +445,27 @@
         }
       }
     },
-    "Reset to tested defaults": {
+    "Reset": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还原"
+          }
+        }
+      }
+    },
+    "Reset %@ to its tested default, %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将「%1$@」还原为已验证的默认值：%2$@"
+          }
+        }
+      }
+    },
+    "Reset to Tested Defaults": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -439,7 +609,7 @@
         }
       }
     },
-    "Turn off cloud saves": {
+    "Turn Off Cloud Saves": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -455,6 +625,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "服务器响应异常。"
+          }
+        }
+      }
+    },
+    "Update": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新"
           }
         }
       }
@@ -490,7 +670,7 @@
         }
       }
     },
-    "Version %@": {
+    "Ver. %@": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -1251,54 +1431,6 @@
         }
       }
     },
-    "setting.DM_PICTURE_FIT.label": {
-      "comment": "Picture",
-      "extractionState": "manual",
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "画面显示"
-          }
-        }
-      }
-    },
-    "setting.DM_PICTURE_FIT.note": {
-      "comment": "Fill crops the game's 16:9 picture to cover the screen. Health bars, subtitles or maps near the edges can be cut off. A full-screen picture without cropping needs a patch for each game.",
-      "extractionState": "manual",
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "铺满屏幕会裁切游戏的 16:9 画面，边缘的血条、字幕或地图可能被裁掉。要全屏显示且不裁切，游戏需要专门的补丁。"
-          }
-        }
-      }
-    },
-    "setting.DM_PICTURE_FIT.option.fill": {
-      "comment": "Fill",
-      "extractionState": "manual",
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "铺满屏幕"
-          }
-        }
-      }
-    },
-    "setting.DM_PICTURE_FIT.option.fit": {
-      "comment": "Fit",
-      "extractionState": "manual",
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "完整显示"
-          }
-        }
-      }
-    },
     "setting.DM_PRESENT_SNAP.label": {
       "comment": "Frame buffering",
       "extractionState": "manual",
@@ -1415,6 +1547,102 @@
           "stringUnit": {
             "state": "translated",
             "value": "仅在首次启动时需要等待几分钟。"
+          }
+        }
+      }
+    },
+    "setting.DM_PSO_WARM_MAX.label": {
+      "comment": "Startup shader limit",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动着色器上限"
+          }
+        }
+      }
+    },
+    "setting.DM_PSO_WARM_MAX.note": {
+      "comment": "Caps how many shaders prepare before the first frame, warming your device's list first and stopping early under memory pressure. Lower values save startup time and memory, with more shader compilation during play.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "限制首帧之前准备的着色器数量。优先准备本机列表中的着色器，内存紧张时会提前停止。数值越低，启动越快、占用内存越少，但游戏过程中要编译的着色器会更多。"
+          }
+        }
+      }
+    },
+    "setting.DM_PSO_WARM_MAX.option.0": {
+      "comment": "No limit",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不限"
+          }
+        }
+      }
+    },
+    "setting.DM_PSO_WARM_MAX.option.12000": {
+      "comment": "12000",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12000"
+          }
+        }
+      }
+    },
+    "setting.DM_PSO_WARM_MAX.option.20000": {
+      "comment": "20000",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20000"
+          }
+        }
+      }
+    },
+    "setting.DM_PSO_WARM_MAX.option.3000": {
+      "comment": "3000",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3000"
+          }
+        }
+      }
+    },
+    "setting.DM_PSO_WARM_MAX.option.30000": {
+      "comment": "30000",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30000"
+          }
+        }
+      }
+    },
+    "setting.DM_PSO_WARM_MAX.option.6000": {
+      "comment": "6000",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6000"
           }
         }
       }
@@ -1655,6 +1883,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "MetalFX"
+          }
+        }
+      }
+    },
+    "setting.DM_VARIABLE_STEP.label": {
+      "comment": "Variable frame rate",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可变帧率"
+          }
+        }
+      }
+    },
+    "setting.DM_VARIABLE_STEP.note": {
+      "comment": "Advances the game by the time each frame took. Heavy scenes can run between 30 and 60 fps.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按每帧的实际耗时推进游戏。负载较高的场景可在 30 到 60 fps 之间运行。"
           }
         }
       }
