@@ -1,7 +1,7 @@
 // Virtual gamepad (Nintendo button positions) + physical controllers (GameController), handed to the host through dm_input_set and dm_pad_set_player (hle_hid.c, bit layout in dm_input.h).
 //   Two layouts, three in handheld mode, picked in the in-game menu (GameMenu.swift); the choice is kept in NSUserDefaults (each game is its own app, so per game); the first launch uses the game profile's pad_layout (DM_GAME_PAD_LAYOUT).
-//   The menu button starts at the top centre, dims after three idle seconds and brightens when touched. DM_MENU_BUTTON=off hides it until the setting changes on the start screen.
-//     Dragging the gear saves its position per game until the setting is toggled there.
+//   The menu button starts at the top centre and can be dragged within the safe area (saved per game; dropping near top centre snaps back to default). DM_MENU_BUTTON selects its idle behaviour (startup-only):
+//     dim (default) dims to 25% after three idle seconds and brightens when touched; fade hides to 0% after three idle seconds until any touch reveals it (without opening the menu); off hides it completely.
 //   Tap (touch): no control but the menu button, every other touch goes to the game's local touch viewport; offered only while the game is in handheld mode, the only one in which it reads the touch screen (Balatro, played by touch).
 //   2D (simple): top corners ZL above L (one column), ZR above R likewise, teardrops with the tip toward the screen corner; − and + side by side at the top centre; the left stick in the bottom-left corner (fixed ring, tilt measured from the ring centre, small dead zone);
 //     the A (right) B (bottom) X (top) Y (left) diamond in the bottom-right corner, sliding a finger between keys switches keys. Each bottom corner holds a single control, so it sits close in (reaching halfway into the side safe-area inset).
@@ -131,8 +131,9 @@ static const CGFloat
     K_RSTICK_R = 60,                                // right stick (not drawn): radius around its centre, the touch-down point
     K_RSWIPE = 1.0 / 3,                             // right stick area: this fraction of the screen width from the right edge (not in u)
     K_CLICK_X = 102, K_CLICK_R = 17;                // L3 / R3: centre from the outer edge (level with ZL / ZR), radius
-static const NSTimeInterval K_MENU_SHOWN = 3;    // seconds at full opacity after using the gear
-static const CGFloat K_MENU_IDLE_ALPHA = 0.25;
+static const NSTimeInterval K_MENU_SHOWN = 3;       // seconds at full opacity before dimming / auto-hiding
+static const CGFloat K_MENU_IDLE_ALPHA = 0.25;      // idle opacity in Dimmed mode
+typedef NS_ENUM(NSInteger, DmMenuMode) { DmMenuModeDim = 0, DmMenuModeFade = 1, DmMenuModeOff = 2 };
 static const int k_btns[] = {B_ZL, B_L, B_ZR, B_R, B_MINUS, B_PLUS, B_LS, B_RS};   // keys locked at touch-down (L3 / R3 only in the 3D layout)
 static NSString *const k_layout_key = @"DmPadLayout";   // NSUserDefaults: 0 = 2D, 1 = 3D, 2 = Tap (DM_GAME_PAD_LAYOUT's numbers)
 static NSString *const k_menu_position_key = @"DmMenuPosition";
@@ -142,14 +143,15 @@ int dm_opmode(void);   // hle_oe.c: 0 = handheld
 - (void)arrange:(DmLayout)layout;
 - (BOOL)menuTakes:(CGPoint)p;
 - (void)menuOpen:(BOOL)open;
+- (BOOL)menuRevealedBy:(UIEvent *)e;
 @end
 // The menu button: a UIButton whose menu is the in-game menu (UIKit draws it and takes the touches while it is open). Its hit circle is larger than the drawn one, and a key nearer
 // to the touch wins (− / + sit beside it), so it asks the pad
 @interface DmMenuButton : UIButton
 @end
 @implementation DmMenuButton
-- (BOOL)pointInside:(CGPoint)p withEvent:(UIEvent *)e { DmGamepad *pad = (DmGamepad *)self.superview; return [pad menuTakes:[self convertPoint:p toView:pad]]; }
-// The menu's presentation keeps the gear visible while the menu is open.
+- (BOOL)pointInside:(CGPoint)p withEvent:(UIEvent *)e { DmGamepad *pad = (DmGamepad *)self.superview; return ![pad menuRevealedBy:e] && [pad menuTakes:[self convertPoint:p toView:pad]]; }
+// Keep the gear visible while its menu is presented (UIControl's context menu delegate methods).
 - (void)contextMenuInteraction:(UIContextMenuInteraction *)i willDisplayMenuForConfiguration:(UIContextMenuConfiguration *)c animator:(id<UIContextMenuInteractionAnimating>)a {
     [super contextMenuInteraction:i willDisplayMenuForConfiguration:c animator:a]; [(DmGamepad *)self.superview menuOpen:YES];
 }
@@ -169,8 +171,10 @@ static void pads_start(void);   // Physical controllers, below
     CAShapeLayer *_key[B_N]; CATextLayer *_label[B_N];   // one layer per key
     CAShapeLayer *_ring, *_knob;                   // the left stick (the right one is not drawn)
     DmMenuButton *_menu;                           // opens the in-game menu (GameMenu.swift)
+    DmMenuMode _menuMode;                          // DM_MENU_BUTTON: dim (25% idle), fade (0% until touch), off (hidden)
     BOOL _menuIsOpen, _menuDragging;               // keep the gear visible while it or its menu is in use
-    CGPoint _menuPosition;                        // saved fractions of the safe travel area, independent of the drag preview
+    NSTimeInterval _menuRevealedAt;                // timestamp of the touch event that revealed an auto-hidden gear: that touch does not open it
+    CGPoint _menuPosition;                         // saved fractions [0, 1] of the safe travel area, independent of drag preview
     BOOL _menuMoved;
     UIImpactFeedbackGenerator *_touchFeedback;       // one short feedback per touch-control press edge
     unsigned _hapticSticks;
@@ -195,6 +199,14 @@ static CATextLayer *label(CALayer *parent, NSString *s) {
     [parent addSublayer:t]; return t;
 }
 static BOOL fullOnly(int b) { return b == B_LS || b == B_RS || b >= B_LEFT; }   // keys shown only in the 3D layout
+static BOOL parseMenuPosition(NSString *value, CGPoint *out) {
+    if (!value.length) return NO;
+    double x = 0, y = 0; char extra = 0;
+    if (sscanf(value.UTF8String, "{%lf, %lf}%c", &x, &y, &extra) != 2) return NO;
+    if (!isfinite(x) || !isfinite(y) || x < 0 || x > 1 || y < 0 || y > 1) return NO;
+    *out = CGPointMake(x, y);
+    return YES;
+}
 
 - (instancetype)initWithFrame:(CGRect)f {
     if ((self = [super initWithFrame:f])) {
@@ -229,9 +241,10 @@ static BOOL fullOnly(int b) { return b == B_LS || b == B_RS || b >= B_LEFT; }   
         _menu.backgroundColor = k_idle; _menu.layer.borderColor = k_line.CGColor; _menu.layer.borderWidth = 1.5;
         _menu.layer.shadowColor = UIColor.blackColor.CGColor; _menu.layer.shadowOpacity = 0.2; _menu.layer.shadowRadius = 3; _menu.layer.shadowOffset = CGSizeMake(0, 1);
         _menu.tintColor = k_text; _menu.accessibilityLabel = @"Menu";
-        NSString *position = [NSUserDefaults.standardUserDefaults stringForKey:k_menu_position_key];
-        if (position) {
-            _menuPosition = CGPointFromString(position);
+        const char *ignoreSaved = getenv("DM_SAVED_CHOICES");
+        CGPoint savedPos = CGPointZero;
+        if ((!ignoreSaved || strcmp(ignoreSaved, "0")) && parseMenuPosition([NSUserDefaults.standardUserDefaults stringForKey:k_menu_position_key], &savedPos)) {
+            _menuPosition = savedPos;
             _menuMoved = YES;
         }
         _menu.menu = CFBridgingRelease(dm_game_menu()); _menu.showsMenuAsPrimaryAction = YES;
@@ -243,7 +256,10 @@ static BOOL fullOnly(int b) { return b == B_LS || b == B_RS || b >= B_LEFT; }   
         [_menu addAction:[UIAction actionWithHandler:^(UIAction *a) { (void)a; [weakSelf reset]; }] forControlEvents:UIControlEventMenuActionTriggered];   // the menu opens: release every key and touch first
         [self addSubview:_menu];
         const char *menuMode = getenv("DM_MENU_BUTTON");
-        _menu.hidden = menuMode && !strcmp(menuMode, "off");   // read once per start: the gear is the only way into the in-game menu, so that menu does not offer this switch
+        if (menuMode && !strcmp(menuMode, "off")) _menuMode = DmMenuModeOff;
+        else if (menuMode && !strcmp(menuMode, "fade")) _menuMode = DmMenuModeFade;
+        else _menuMode = DmMenuModeDim;
+        _menu.hidden = _menuMode == DmMenuModeOff;   // read once per start: the gear is the only way into the in-game menu, so that menu does not offer this switch
         [self showMenu];
         NSNumber *saved = [NSUserDefaults.standardUserDefaults objectForKey:k_layout_key];
         int l = saved ? (int)saved.integerValue : DM_GAME_PAD_LAYOUT;
@@ -278,6 +294,10 @@ static BOOL fullOnly(int b) { return b == B_LS || b == B_RS || b >= B_LEFT; }   
     if (!_tap || dm_opmode() == 0) return;
     [self reset]; _tap = NO; _full = NO; [self applyLayout]; [self setNeedsLayout];
 }
+- (void)willMoveToSuperview:(UIView *)newSuperview {
+    [super willMoveToSuperview:newSuperview];
+    if (!newSuperview) [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(fadeMenu) object:nil];
+}
 - (void)showMenu {
     [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(fadeMenu) object:nil];
     if (_menu.hidden) return;
@@ -285,11 +305,13 @@ static BOOL fullOnly(int b) { return b == B_LS || b == B_RS || b >= B_LEFT; }   
                                         animations:^{ self->_menu.alpha = 1; } completion:nil];
     if (!_menuIsOpen && !_menuDragging) [self performSelector:@selector(fadeMenu) withObject:nil afterDelay:K_MENU_SHOWN];
 }
-- (void)fadeMenu {
+- (void)fadeMenu {   // dim to 25% in Dimmed mode; fade to 0% in Auto-hide mode (UIKit hit-testing skips alpha 0)
     if (_menu.hidden || _menuIsOpen || _menuDragging) return;
+    CGFloat target = _menuMode == DmMenuModeFade ? 0 : K_MENU_IDLE_ALPHA;
     [UIView animateWithDuration:0.4 delay:0 options:UIViewAnimationOptionAllowUserInteraction | UIViewAnimationOptionBeginFromCurrentState
-                     animations:^{ self->_menu.alpha = K_MENU_IDLE_ALPHA; } completion:nil];
+                     animations:^{ self->_menu.alpha = target; } completion:nil];
 }
+- (BOOL)menuRevealedBy:(UIEvent *)e { return e && _menuRevealedAt > 0 && e.timestamp == _menuRevealedAt; }
 - (void)menuOpen:(BOOL)open { _menuIsOpen = open; [self showMenu]; }
 - (void)setTouchFeedback:(BOOL)on {
     if (!on) { _touchFeedback = nil; return; }
@@ -298,7 +320,7 @@ static BOOL fullOnly(int b) { return b == B_LS || b == B_RS || b >= B_LEFT; }   
 
 // ---- Layout (points; computed inside the safe area) ----
 - (void)arrange:(DmLayout)layout {
-    if (CGRectEqualToRect(_layout.controls, layout.controls) && CGRectEqualToRect(_layout.game, layout.game) && _layout.separated == layout.separated && _layout.topSafeOnly == layout.topSafeOnly) return;
+    if (CGRectEqualToRect(_layout.controls, layout.controls) && CGRectEqualToRect(_layout.game, layout.game) && _layout.separated == layout.separated && _layout.topSafeOnly == layout.topSafeOnly && _layout.customPicture == layout.customPicture) return;
     [self reset];   // A finger held across a pose change must not leave a key or game touch stuck.
     _layout = layout;
     [self setNeedsLayout];
@@ -355,27 +377,34 @@ static BOOL isClick(int b) { return b == B_LS || b == B_RS; }
 - (CGRect)pillRect:(int)b { CGRect s = self.safe; CGFloat u = self.u, w = K_PILL_W * u, h = K_PILL_H * u;
     CGPoint c = CGPointMake(CGRectGetMidX(s) + (b == B_PLUS ? K_PILL_DX : -K_PILL_DX) * u, CGRectGetMinY(s) + MAX(K_PILL_Y * u, _layout.separated ? 14 : 0));   // − on the left, + on the right
     return CGRectMake(c.x - w / 2, c.y - h / 2, w, h); }
+- (CGPoint)defaultMenuCenter { CGRect s = self.safe; return CGPointMake(CGRectGetMidX(s), CGRectGetMinY(s) + MAX(K_PILL_Y * self.u, _layout.separated ? 14 : 0)); }
 - (CGFloat)menuHitRadius { return MAX(K_MENU_R * self.u * 1.6, 22); }
-- (CGRect)menuTravelArea {
+- (CGRect)menuTravelArea {   // inset by the drawn button radius so the gear stays inside safe and top-centre remains reachable
     CGRect safe = self.safe;
-    if (CGRectIsNull(safe)) return CGRectZero;
-    CGFloat margin = MIN(self.menuHitRadius, MIN(safe.size.width, safe.size.height) / 2);
+    if (CGRectIsNull(safe) || CGRectIsEmpty(safe)) return CGRectZero;
+    CGFloat margin = MIN(K_MENU_R * self.u, MIN(safe.size.width, safe.size.height) / 2);
     return CGRectInset(safe, margin, margin);
 }
+
 static CGFloat dist(CGPoint a, CGPoint b) { return hypot(a.x - b.x, a.y - b.y); }
-- (BOOL)menuPositionLeavesControlsFree:(CGPoint)p {
+static CGFloat rectDist(CGPoint p, CGRect r) {
+    CGFloat dx = MAX(MAX(CGRectGetMinX(r) - p.x, 0), p.x - CGRectGetMaxX(r));
+    CGFloat dy = MAX(MAX(CGRectGetMinY(r) - p.y, 0), p.y - CGRectGetMaxY(r));
+    return hypot(dx, dy);
+}
+- (BOOL)menuPositionLeavesControlsFree:(CGPoint)p {   // keep the gear's hit area off every visible control's footprint
     if (_tap || _padOff) return YES;
-    CGFloat radius = self.menuHitRadius;
-    if (dist(p, self.stickHome) <= radius || (_full && dist(p, self.dpadCenter) <= radius + self.dpadR)) return NO;
-    for (int b = B_A; b <= B_Y; b++) if (dist(p, [self facePos:b]) <= radius) return NO;
+    CGFloat u = self.u, mr = K_MENU_R * u, hr = self.menuHitRadius;
+    if (dist(p, self.stickHome) <= [self stickR:0] + hr) return NO;
+    if (_full && dist(p, self.dpadCenter) <= self.dpadR + hr) return NO;
+    if (dist(p, self.faceCenter) <= self.faceGap + mr) return NO;
+    for (int b = B_A; b <= B_Y; b++) if (dist(p, [self facePos:b]) <= self.faceR + hr) return NO;
     for (int i = 0; i < (int)(sizeof k_btns / sizeof *k_btns); i++) {
         int b = k_btns[i];
         if (fullOnly(b) && !_full) continue;
-        CGPoint center;
-        if (isDrop(b)) center = [self dropCenter:b];
-        else if (isClick(b)) center = [self clickCenter:b];
-        else { CGRect r = [self pillRect:b]; center = CGPointMake(CGRectGetMidX(r), CGRectGetMidY(r)); }
-        if (dist(p, center) <= radius) return NO;
+        if (isDrop(b)) { if (dist(p, [self dropCenter:b]) <= [self dropR:b] + hr) return NO; }
+        else if (isClick(b)) { if (dist(p, [self clickCenter:b]) <= K_CLICK_R * u + hr) return NO; }
+        else { if (rectDist(p, [self pillRect:b]) <= mr + 4 * u) return NO; }
     }
     return YES;
 }
@@ -386,12 +415,7 @@ static CGFloat dist(CGPoint a, CGPoint b) { return hypot(a.x - b.x, a.y - b.y); 
                                 area.origin.y + _menuPosition.y * area.size.height);
         if ([self menuPositionLeavesControlsFree:p]) return p;
     }
-    CGRect s = self.safe;
-    return CGPointMake(CGRectGetMidX(s), CGRectGetMinY(s) + MAX(K_PILL_Y * self.u, _layout.separated ? 14 : 0));
-}
-- (void)resetMenuPosition {
-    _menuMoved = NO;
-    _menu.center = self.menuCenter;
+    return self.defaultMenuCenter;
 }
 - (void)dragMenu:(UIPanGestureRecognizer *)pan {
     UIGestureRecognizerState state = pan.state;
@@ -411,15 +435,19 @@ static CGFloat dist(CGPoint a, CGPoint b) { return hypot(a.x - b.x, a.y - b.y); 
         _menu.center = target;
         return;
     }
-    if (state == UIGestureRecognizerStateEnded && [self menuPositionLeavesControlsFree:target]) {
-        _menuPosition = CGPointMake((target.x - area.origin.x) / area.size.width,
-                                    (target.y - area.origin.y) / area.size.height);
-        _menuMoved = YES;
-        [NSUserDefaults.standardUserDefaults setObject:NSStringFromCGPoint(_menuPosition) forKey:k_menu_position_key];
+    if (state == UIGestureRecognizerStateEnded) {
+        if (dist(target, self.defaultMenuCenter) <= K_MENU_R * self.u) {
+            _menuMoved = NO;
+            [NSUserDefaults.standardUserDefaults removeObjectForKey:k_menu_position_key];
+        } else if ([self menuPositionLeavesControlsFree:target]) {
+            _menuPosition = CGPointMake((target.x - area.origin.x) / area.size.width,
+                                        (target.y - area.origin.y) / area.size.height);
+            _menuMoved = YES;
+            [NSUserDefaults.standardUserDefaults setObject:NSStringFromCGPoint(_menuPosition) forKey:k_menu_position_key];
+        }
     }
     _menu.center = self.menuCenter;
 }
-
 - (CGFloat)buttonDistance:(int)b point:(CGPoint)p {
     CGFloat u = self.u;
     if (isDrop(b)) return dist(p, [self dropCenter:b]) / MAX([self dropR:b] * 1.35, _layout.separated ? 22 : 0);
@@ -513,7 +541,7 @@ static CGFloat dist(CGPoint a, CGPoint b) { return hypot(a.x - b.x, a.y - b.y); 
     dm_touch_set(t, n);
 }
 - (BOOL)gameBegin:(UITouch *)t {
-    if (CGRectIsEmpty(_layout.game) || (_layout.separated && !CGRectContainsPoint(_layout.game, [t locationInView:self]))) return NO;
+    if (!dm_game_touch_begins(_layout, [t locationInView:self])) return NO;
     for (int i = 0; i < 16; i++) if (!_game[i]) { _game[i] = t; [_owner setObject:@(C_GAME | (uint64_t)i << 8) forKey:t]; return YES; }
     return NO;
 }
@@ -530,11 +558,16 @@ int front_web_touch(void);
     return _full && !_stick[1] && [self inRightArea:p];
 }
 - (UIView *)hitTest:(CGPoint)p withEvent:(UIEvent *)e {
-    UIView *v = [super hitTest:p withEvent:e];
+    UIView *v = [super hitTest:p withEvent:e];   // before showMenu: an auto-hidden button (alpha 0) is skipped, so the touch that brings it back does not open it
+    if (_menuMode == DmMenuModeFade && e && e.type == UIEventTypeTouches) {   // every touch, also one a web view below takes (nil)
+        if (_menu.alpha == 0) _menuRevealedAt = e.timestamp;
+        [self showMenu];
+    }
     return v == self && front_web_touch() && ![self controlAt:p] ? nil : v;
 }
 - (void)touchesBegan:(NSSet<UITouch *> *)ts withEvent:(UIEvent *)e {
     BOOL game = NO;
+    if (_menuMode == DmMenuModeFade) [self showMenu];
     for (UITouch *t in ts) {
         if (_padOff) { game |= [self gameBegin:t]; continue; }
         CGPoint p = [t locationInView:self];
@@ -638,6 +671,12 @@ static void placeLabel(CATextLayer *t, CGPoint c, CGFloat fs) {
     static const struct { int b; CGFloat angle; } arms[] = {{B_UP, 0}, {B_RIGHT, M_PI_2}, {B_DOWN, M_PI}, {B_LEFT, -M_PI_2}};   // the same arm in 90° steps
     for (int i = 0; i < 4; i++) setPath(_key[arms[i].b], armPath(self.dpadCenter, self.dpadR, K_ARM_W * u, K_ARM_IN * u, arms[i].angle, 6 * u));
     CGFloat mr = K_MENU_R * u; CGPoint mc = self.menuCenter;
+    if (_menuDragging) {
+        CGRect area = self.menuTravelArea;
+        if (!CGRectIsEmpty(area))
+            mc = CGPointMake(MIN(CGRectGetMaxX(area), MAX(CGRectGetMinX(area), _menu.center.x)),
+                             MIN(CGRectGetMaxY(area), MAX(CGRectGetMinY(area), _menu.center.y)));
+    }
     _menu.frame = CGRectMake(mc.x - mr, mc.y - mr, 2 * mr, 2 * mr); _menu.layer.cornerRadius = mr;
     _menu.layer.shadowPath = [UIBezierPath bezierPathWithOvalInRect:_menu.bounds].CGPath;
     [_menu setImage:[UIImage systemImageNamed:@"gearshape.fill" withConfiguration:[UIImageSymbolConfiguration configurationWithPointSize:13 * u weight:UIImageSymbolWeightSemibold]] forState:UIControlStateNormal];
@@ -865,7 +904,7 @@ static void pads_reread(void) {
         if (!usable || g_merge) LOG("controller %s: %s%s", gone ? "disconnected" : "connected", pad_name(c), usable ? "" : " (no supported gamepad profile: not used)");
     }
     BOOL any = g_merge ? pads_merged(gone) : pads_slotted(gone);
-    dispatch_async(dispatch_get_main_queue(), ^{ self->_padOff = any; self->_controls.hidden = any; [self reset]; [self setNeedsLayout]; });   // recheck the gear when the touch controls return
+    dispatch_async(dispatch_get_main_queue(), ^{ self->_padOff = any; self->_controls.hidden = any; [self reset]; [self setNeedsLayout]; });   // the touch gamepad hides while any controller is in use; recheck the gear when controls return
 }
 @end
 
@@ -1032,10 +1071,6 @@ UIView *dm_gamepad_view(CGRect frame) { DmGamepad *v = [[DmGamepad alloc] initWi
 void dm_gamepad_arrange(UIView *view, DmLayout layout) { [(DmGamepad *)view arrange:layout]; }
 void dm_gamepad_opmode_changed(void) { [g_view opmodeChanged]; }
 void dm_gamepad_touch_feedback(bool on) { [g_view setTouchFeedback:on]; }
-void dm_gamepad_reset_menu_position(void) {
-    [NSUserDefaults.standardUserDefaults removeObjectForKey:k_menu_position_key];
-    [g_view resetMenuPosition];
-}
 int dm_pad_layout(void) { return g_view ? [g_view padLayout] : 0; }
 bool dm_pad_layout_offered(int layout) { return layout == 0 || layout == 1 || (layout == 2 && dm_opmode() == 0); }
 void dm_pad_layout_set(int layout) { [g_view setPadLayout:layout]; }

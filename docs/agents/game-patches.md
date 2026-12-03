@@ -112,10 +112,12 @@ Every patch bound tighter than it could be: the open gaps, then the blocked, kep
 | [Pikmin 4](#pikmin-4) | 0 | 0 | 1 | 0 | 0 | `build` → `game` |
 | [Pokémon Legends: Arceus](#pokémon-legends-arceus) | 0 | 0 | 0 | 1 | 0 | `game` |
 | [Pokémon Legends: Z-A](#pokémon-legends-z-a) | 0 | 0 | 0 | 1 | 0 | `game` |
+| [Pokémon Shield](#pokémon-shield) | 0 | 0 | 0 | 1 | 0 | `game` |
 | [Pokémon Sword](#pokémon-sword) | 0 | 0 | 0 | 1 | 0 | `game` |
 | [Pokémon Violet](#pokémon-violet) | 0 | 0 | 0 | 2 | 0 | `engine` |
 | [Pokémon: Let's Go, Eevee!](#pokémon-lets-go-eevee) | 0 | 0 | 0 | 1 | 0 | `game` |
 | [Pokémon: Let's Go, Pikachu!](#pokémon-lets-go-pikachu) | 0 | 0 | 0 | 1 | 0 | `game` |
+| [ROMANCE OF THE THREE KINGDOMS 8 REMAKE](#romance-of-the-three-kingdoms-8-remake) | 0 | 0 | 0 | 2 | 0 | `game` |
 | [Romancing SaGa 3](#romancing-saga-3) | 0 | 0 | 17 | 0 | 0 | `game` |
 | [SONIC FORCES (0100111004460000)](#sonic-forces-0100111004460000) | 0 | 0 | 0 | 1 | 0 | `game` |
 | [SONIC FORCES (01001270012B6000)](#sonic-forces-01001270012b6000) | 0 | 0 | 0 | 1 | 0 | `game` |
@@ -131,6 +133,7 @@ Every patch bound tighter than it could be: the open gaps, then the blocked, kep
 | [Teenage Mutant Ninja Turtles: Shredder's Revenge](#teenage-mutant-ninja-turtles-shredders-revenge) | 0 | 0 | 0 | 1 | 0 | `game` |
 | [Tetris® Effect: Connected](#tetris-effect-connected) | 0 | 0 | 1 | 0 | 0 | `build` → `game` |
 | [The Elder Scrolls V: Skyrim](#the-elder-scrolls-v-skyrim) | 0 | 0 | 1 | 0 | 0 | `game` |
+| [The Great Ace Attorney Chronicles](#the-great-ace-attorney-chronicles) | 0 | 0 | 0 | 1 | 0 | `game` |
 | [The Legend of Heroes: Trails into Reverie](#the-legend-of-heroes-trails-into-reverie) | 0 | 0 | 0 | 1 | 0 | `game` |
 | [The Legend of Zelda: Breath of the Wild](#the-legend-of-zelda-breath-of-the-wild) | 0 | 0 | 58 | 0 | 0 | `game`, `build` → `game` |
 | [The Legend of Zelda: Link's Awakening](#the-legend-of-zelda-links-awakening) | 1 | 0 | 0 | 0 | 0 | `build` → `game` |
@@ -712,13 +715,21 @@ Every patch bound tighter than it could be: the open gaps, then the blocked, kep
 
 - **function-matched** (`main` of builds without CUTS): Legends Z-A native 60 fps mode: 1 function, 1 cut
 
+### Pokémon Shield
+
+[Pokémon Shield](../../dm/games/01008DB008C2C000/README.md), `01008DB008C2C000`, [patches.py](../../dm/games/01008DB008C2C000/patches.py).
+
+- **`game`**, frame rate, at goal, checked: Sword and Shield 1.0.0 and 1.3.2 match all three functions and both period table entries. Let’s Go, Pikachu! 1.0.2 has different app selectors and a different presentation routine: Pokémon Sword and Shield 60 Hz scheduler. The two games select both periods in their application code. Their engine uses the existing table to pace presentation and scale updates. The three changes apply together.
+
+- **function-matched** (`main` of builds without CUTS): Pokémon Sword and Shield 60 Hz scheduler: 3 functions, 3 cuts
+
 ### Pokémon Sword
 
 [Pokémon Sword](../../dm/games/0100ABF008968000/README.md), `0100ABF008968000`, [patches.py](../../dm/games/0100ABF008968000/patches.py).
 
-- **`game`**, frame rate, at goal, checked: Unique matches in Sword 1.0.0 and 1.3.2 and Shield 1.3.2. Let’s Go, Pikachu! 1.0.2 has different app setters and a different presentation routine: Pokémon Sword 60 Hz scheduler. The game’s app selects both periods before the engine paces presentation and scales updates. The three changes apply together and the engine keeps its duration table.
+- **`game`**, frame rate, at goal, checked: Sword and Shield 1.0.0 and 1.3.2 match all three functions and both period table entries. Let’s Go, Pikachu! 1.0.2 has different app selectors and a different presentation routine: Pokémon Sword and Shield 60 Hz scheduler. The two games select both periods in their application code. Their engine uses the existing table to pace presentation and scale updates. The three changes apply together.
 
-- **function-matched** (`main` of builds without CUTS): Pokémon Sword 60 Hz scheduler: 3 functions, 3 cuts
+- **function-matched** (`main` of builds without CUTS): Pokémon Sword and Shield 60 Hz scheduler: 3 functions, 3 cuts
 
 ### Pokémon Violet
 
@@ -744,6 +755,15 @@ Every patch bound tighter than it could be: the open gaps, then the blocked, kep
 - **`game`**, frame rate, at goal, checked: Pikachu and Eevee 1.0.0 and 1.0.2 match both functions and the period table offline: one-tick render and simulation periods. The profiles choose a faster default and the game's application override sets the simulation period. Both functions and the relocated period table must match
 
 - **function-matched** (`main` of builds without CUTS): one-tick render and simulation periods: 2 functions, 2 cuts
+
+### ROMANCE OF THE THREE KINGDOMS 8 REMAKE
+
+[ROMANCE OF THE THREE KINGDOMS 8 REMAKE](../../dm/games/0100C2A01A730000/README.md), `0100C2A01A730000`, [patches.py](../../dm/games/0100C2A01A730000/patches.py).
+
+- **`game`**, frame rate, at goal, checked: the base 1.0.0 and update 1.1.3 startup functions and their 30/60 timing table: native 60 fps timing. The title selects its own timing mode and NVN startup interval. Both functions must match before either changes.
+
+- **function-matched** (`main` of builds without CUTS): native 60 fps timing: 2 functions, 3 cuts
+- **function-matched** (`main` of builds without CUTS): native 60 fps timing: 2 functions, 3 cuts
 
 ### Romancing SaGa 3
 
@@ -887,6 +907,14 @@ Every patch bound tighter than it could be: the open gaps, then the blocked, kep
 
 - **function-matched stub** (`main` of builds without STUBS): keep startup input and file I/O outside the Havok router table: a function of 0x360 bytes, `+0x0` in it
 - **function-matched stub** (`main` of builds without STUBS): keep startup input and file I/O outside the Havok router table: a function of 0x358 bytes, `+0x0` in it
+
+### The Great Ace Attorney Chronicles
+
+[The Great Ace Attorney Chronicles](../../dm/games/010036E00FB20000/README.md), `010036E00FB20000`, [patches.py](../../dm/games/010036E00FB20000/patches.py).
+
+- **`game`**, frame rate, at goal, checked: 1.0.0 startup, frame limiter and Examine cursor matches: The Great Ace Attorney Chronicles 60 fps. Title startup sets the cap behind a one-refresh NVN window. The game cursor needs elapsed time to keep its original speed.
+
+- **function-matched** (`main` of builds without CUTS): The Great Ace Attorney Chronicles 60 fps: 2 functions, 3 cuts
 
 ### The Legend of Heroes: Trails into Reverie
 

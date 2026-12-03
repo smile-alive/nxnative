@@ -102,6 +102,43 @@ private func gzipTest(_ text: String) -> Data {
         expect(!m.rows(in: "Controls").contains { $0.env == "DM_RUMBLE_GAIN" }, "a sub-setting is hidden while its setting is off")
         expect(m.rows(in: "Controls").contains { $0.env == "DM_RUMBLE" }, "the setting it depends on stays drawn")
         m.values["DM_RUMBLE"] = "1"
+        let viewportPicks = ["DM_VIEWPORT_CUSTOM": "1", "DM_VIEWPORT_SCALE": "0.60", "DM_VIEWPORT_X": "-1.00", "DM_VIEWPORT_Y": "0.50"]
+        for (key, value) in viewportPicks {
+            m.choose(file.settings.first { $0.env == key }!, value)
+        }
+        let reopened = LauncherModel(file.settings, defaults: d)
+        for (key, value) in viewportPicks {
+            expect(reopened.values[key] == value, "Custom viewport choices survive reopening")
+        }
+        expect(reopened.values["DM_RENDER_SCALE"] == scale.def, "Custom viewport keeps render scale independent")
+        let customToggle = file.settings.first { $0.env == "DM_VIEWPORT_CUSTOM" }!
+        reopened.choose(customToggle, "0")
+        expect(!reopened.rows(in: "Game").contains { $0.env.hasPrefix("DM_VIEWPORT_") && $0.env != "DM_VIEWPORT_CUSTOM" }, "turning off Custom viewport hides its three ranges")
+        reopened.choose(customToggle, "1")
+        expect(reopened.rows(in: "Game").filter { $0.env.hasPrefix("DM_VIEWPORT_") && $0.env != "DM_VIEWPORT_CUSTOM" }.count == 3, "turning on Custom viewport restores its three ranges")
+        for key in viewportPicks.keys {
+            d.removeObject(forKey: "launcher." + key)
+            unsetenv(key)
+        }
+        // DM_MENU_BUTTON choices persist normally, DM_LAUNCHER=0 applies them uniformly, and Reset to Tested Defaults clears DmMenuPosition only on Play
+        d.set("{0.25, 0.75}", forKey: "DmMenuPosition")
+        let movedModel = LauncherModel(file.settings, defaults: d)
+        expect(movedModel.changed, "a moved menu button enables Reset to Tested Defaults")
+        movedModel.values["DM_MENU_BUTTON"] = "off"
+        movedModel.apply()
+        expect(String(cString: getenv("DM_MENU_BUTTON")) == "off" && d.string(forKey: "launcher.DM_MENU_BUTTON") == "off" && d.string(forKey: "DmMenuPosition") == "{0.25, 0.75}", "changing Menu button does not clear its saved position")
+        let resetModel = LauncherModel(file.settings, defaults: d)
+        resetModel.reset()
+        expect(!resetModel.changed && d.string(forKey: "DmMenuPosition") == "{0.25, 0.75}", "Reset alone keeps DmMenuPosition until Play")
+        resetModel.apply()
+        expect(d.object(forKey: "DmMenuPosition") == nil && d.object(forKey: "launcher.DM_MENU_BUTTON") == nil, "Play after Reset clears DmMenuPosition and Menu button choice")
+        d.set("{0.25, 0.75}", forKey: "DmMenuPosition")
+        setenv("DM_SAVED_CHOICES", "0", 1)
+        let savedIgnored = LauncherModel(file.settings, defaults: d)
+        expect(!savedIgnored.changed, "DM_SAVED_CHOICES=0 ignores DmMenuPosition")
+        savedIgnored.reset(); savedIgnored.apply()
+        expect(d.string(forKey: "DmMenuPosition") == "{0.25, 0.75}", "DM_SAVED_CHOICES=0 Reset then Play keeps DmMenuPosition")
+        unsetenv("DM_SAVED_CHOICES"); d.removeObject(forKey: "DmMenuPosition")
         // DM_LAUNCHER=0 skips the screen, applying saved choices and launcher.json defaults without writing UserDefaults; DM_SAVED_CHOICES=0 ignores saved choices and leaves them stored
         let fps = file.settings.first { $0.env == "DM_FPS_TARGET" }!
         let snap = file.settings.first { $0.env == "DM_PRESENT_SNAP" }!
@@ -110,16 +147,13 @@ private func gzipTest(_ text: String) -> Data {
         d.set("off", forKey: "launcher.DM_MENU_BUTTON")
         d.set("30", forKey: "launcher.DM_FPS_TARGET"); d.removeObject(forKey: "launcher.DM_PSO_MTL4")
         unsetenv("DM_FPS_TARGET"); unsetenv("DM_PRESENT_SNAP"); unsetenv("DM_PSO_MTL4")
-        let skipped = LauncherModel(file.settings, defaults: d)
-        expect(skipped.skipsLauncher, "DM_LAUNCHER=0 marks the launcher as skipped")
-        skipped.apply(persist: false)
-        expect(String(cString: getenv("DM_FPS_TARGET")) == "30" && d.string(forKey: "launcher.DM_FPS_TARGET") == "30", "without the screen, a saved choice goes into the environment and stays saved")
-        expect(getenv("DM_MENU_BUTTON").map { String(cString: $0) } == "fade" && d.string(forKey: "launcher.DM_MENU_BUTTON") == "off", "without the screen, a saved off leaves the gear visible without changing preferences")
-        setenv("DM_ENV_FILE_KEYS", "DM_METAL_HUD DM_MENU_BUTTON", 1); setenv("DM_MENU_BUTTON", "off", 1)
         LauncherModel(file.settings, defaults: d).apply(persist: false)
-        expect(getenv("DM_MENU_BUTTON").map { String(cString: $0) } == "off", "without the screen, an env file can still hide the gear explicitly")
-        setenv("DM_ENV_FILE_KEYS", "DM_METAL_HUD", 1); unsetenv("DM_MENU_BUTTON"); unsetenv("DM_LAUNCHER")
-        d.removeObject(forKey: "launcher.DM_MENU_BUTTON")
+        expect(String(cString: getenv("DM_FPS_TARGET")) == "30" && d.string(forKey: "launcher.DM_FPS_TARGET") == "30", "without the screen, a saved choice goes into the environment and stays saved")
+        expect(String(cString: getenv("DM_MENU_BUTTON")) == "off" && d.string(forKey: "launcher.DM_MENU_BUTTON") == "off", "without the screen, a saved DM_MENU_BUTTON choice applies uniformly")
+        d.set("fade", forKey: "launcher.DM_MENU_BUTTON"); unsetenv("DM_MENU_BUTTON")
+        LauncherModel(file.settings, defaults: d).apply(persist: false)
+        expect(String(cString: getenv("DM_MENU_BUTTON")) == "fade", "without the screen, DM_MENU_BUTTON=fade applies")
+        unsetenv("DM_LAUNCHER"); unsetenv("DM_MENU_BUTTON"); d.removeObject(forKey: "launcher.DM_MENU_BUTTON")
         expect(String(cString: getenv("DM_PRESENT_SNAP")) == snap.def && String(cString: getenv("DM_PSO_MTL4")) == mtl4.def && d.string(forKey: "launcher.DM_PSO_MTL4") == nil, "without the screen, launcher.json defaults go into the environment without writing UserDefaults")
         expect(String(cString: getenv("DM_METAL_HUD")) == "1", "without the screen, fixed env-file values are kept ahead of defaults")
         let aspect = try! JSONDecoder().decode(Setting.self, from: Data(#"{"env":"DM_SCREEN_ASPECT","kind":"choice","label":"Picture shape","note":"","default":"auto","options":[["auto","Match screen"],["0","16:9"]]}"#.utf8))
