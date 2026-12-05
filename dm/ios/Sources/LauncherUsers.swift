@@ -130,7 +130,7 @@ enum AccountUsers {
 
     static func displayLabel(_ entry: Entry, among all: [Entry]) -> String {
         let duplicate = all.contains { $0.slot != entry.slot && $0.name == entry.name }
-        return duplicate ? "\(entry.name) (User \(entry.number))" : entry.name
+        return duplicate ? String(localized: "\(entry.name) (User \(entry.number))") : entry.name
     }
 }
 
@@ -159,12 +159,12 @@ struct AccountUserRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            RowLabel(icon: "person.crop.circle", changed: fixedEnv == nil && selectedSlot > 0, changedHelp: "Non-default user selected") {
+            RowLabel(icon: "person.crop.circle", changed: fixedEnv == nil && selectedSlot > 0, changedHelp: String(localized: "Non-default user selected")) {
                 HStack(spacing: 6) {
                     Text("User").opacity(fixedEnv == nil ? 1 : 0.5)
                     InfoButton(
-                        title: "User",
-                        text: "Chooses who plays when the game starts. Each user keeps separate account save data and cloud sync; games that show an in-game user picker see all users together."
+                        title: String(localized: "User"),
+                        text: String(localized: "Chooses who plays when the game starts. Each user keeps separate account save data and cloud sync; games that show an in-game user picker see all users together.")
                     )
                 }
                 if fixedEnv != nil {
@@ -252,9 +252,11 @@ struct AccountUserRow: View {
     }
 
     private func renamePromptText() -> String {
-        let base = "Up to 32 UTF-8 bytes. Leave blank for \(selectedSlot == 0 ? "Player" : "Player \(selectedSlot + 1)")."
+        // The default nickname is the host's, so it stays untranslated.
+        let fallback = selectedSlot == 0 ? "Player" : "Player \(selectedSlot + 1)"
+        let base = String(localized: "Up to 32 UTF-8 bytes. Leave blank for \(fallback).")
         if selectedSlot == 0, let nick = getenv("DM_NICK"), nick[0] != 0 {
-            return base + " DM_NICK in the environment currently overrides User 1."
+            return base + " " + String(localized: "DM_NICK in the environment currently overrides User 1.")
         }
         return base
     }
@@ -340,11 +342,11 @@ struct AccountUserRow: View {
     private func commitAddIOS() {
         let trimmed = nameInput.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmed.isEmpty && !AccountUsers.isValidNickname(trimmed) {
-            errorNote = "Names must be 1 to 32 UTF-8 bytes without control characters."
+            errorNote = String(localized: "Names must be 1 to 32 UTF-8 bytes without control characters.")
             return
         }
         guard let slot = AccountUsers.addUser(name: trimmed.isEmpty ? nil : trimmed) else {
-            errorNote = "The user could not be saved."
+            errorNote = String(localized: "The user could not be saved.")
             return
         }
         AccountUsers.select(slot)
@@ -354,11 +356,11 @@ struct AccountUserRow: View {
     private func commitRenameIOS() {
         let trimmed = nameInput.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmed.isEmpty && !AccountUsers.isValidNickname(trimmed) {
-            errorNote = "Names must be 1 to 32 UTF-8 bytes without control characters."
+            errorNote = String(localized: "Names must be 1 to 32 UTF-8 bytes without control characters.")
             return
         }
         guard AccountUsers.rename(slot: selectedSlot, name: trimmed.isEmpty ? nil : trimmed) else {
-            errorNote = "The name could not be saved."
+            errorNote = String(localized: "The name could not be saved.")
             return
         }
         reload()
