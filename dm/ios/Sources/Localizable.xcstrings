@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ (User %lld)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@（用户 %lld）"
+          }
+        }
+      }
+    },
     "%lld changed": {
       "localizations": {
         "zh-Hans": {
@@ -27,6 +37,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "关于「%@」"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加"
+          }
+        }
+      }
+    },
+    "Add User": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加用户"
+          }
+        }
+      }
+    },
+    "Add User…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加用户…"
           }
         }
       }
@@ -161,6 +201,16 @@
         }
       }
     },
+    "Chooses who plays when the game starts. Each user keeps separate account save data and cloud sync; games that show an in-game user picker see all users together.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择开始游戏时由谁来玩。每个用户的账号存档和云同步互相独立；带有游戏内用户选择界面的游戏会同时看到所有用户。"
+          }
+        }
+      }
+    },
     "Cloud saves": {
       "localizations": {
         "zh-Hans": {
@@ -219,6 +269,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "已设置局域网玩家地址"
+          }
+        }
+      }
+    },
+    "DM_NICK in the environment currently overrides User 1.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前环境变量 DM_NICK 会覆盖用户 1 的名称。"
           }
         }
       }
@@ -315,6 +375,36 @@
         }
       }
     },
+    "Name (blank for default)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称（留空则使用默认名称）"
+          }
+        }
+      }
+    },
+    "Name (optional)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称（可选）"
+          }
+        }
+      }
+    },
+    "Names must be 1 to 32 UTF-8 bytes without control characters.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称须为 1 到 32 个 UTF-8 字节，且不含控制字符。"
+          }
+        }
+      }
+    },
     "Network": {
       "localizations": {
         "zh-Hans": {
@@ -341,6 +431,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "此游戏暂无在线预热列表。"
+          }
+        }
+      }
+    },
+    "Non-default user selected": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已选择非默认用户"
           }
         }
       }
@@ -445,6 +545,26 @@
         }
       }
     },
+    "Rename User %lld": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重命名用户 %lld"
+          }
+        }
+      }
+    },
+    "Rename…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重命名…"
+          }
+        }
+      }
+    },
     "Reset": {
       "localizations": {
         "zh-Hans": {
@@ -471,6 +591,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "恢复已验证的默认设置"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存"
           }
         }
       }
@@ -523,6 +653,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "由 env.txt 指定"
+          }
+        }
+      }
+    },
+    "Set in env.txt (User %lld)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "由 env.txt 指定（用户 %lld）"
           }
         }
       }
@@ -599,6 +739,26 @@
         }
       }
     },
+    "The name could not be saved.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法保存名称。"
+          }
+        }
+      }
+    },
+    "The user could not be saved.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法保存用户。"
+          }
+        }
+      }
+    },
     "Try Again": {
       "localizations": {
         "zh-Hans": {
@@ -625,6 +785,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "服务器响应异常。"
+          }
+        }
+      }
+    },
+    "Up to 32 UTF-8 bytes. Leave blank for %@.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最多 32 个 UTF-8 字节。留空则使用 %@。"
+          }
+        }
+      }
+    },
+    "Up to 32 UTF-8 bytes. Leave blank for Player %lld.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最多 32 个 UTF-8 字节。留空则使用 Player %lld。"
           }
         }
       }
@@ -666,6 +846,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "已更新（%@ 条管线）。新管线将在下次启动时预热。"
+          }
+        }
+      }
+    },
+    "User": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用户"
+          }
+        }
+      }
+    },
+    "User %lld of %lld": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用户 %1$lld，共 %2$lld 个"
+          }
+        }
+      }
+    },
+    "User list could not be read; using User 1.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取用户列表，正在使用用户 1。"
           }
         }
       }
