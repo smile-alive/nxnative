@@ -671,8 +671,10 @@ class Imma(Alu):
 
 class NarrowFmulRz(Alu):
     """Narrowed directed f32 FMUL.RZ: skip software .RZ emulation for compiler-boilerplate IPA perspective divides
-    (centre or exact EmitIpa pixel-offset form) and 1/(2pi) MUFU.SIN/COS pre-multiplies, while keeping directed .RZ
-    for general multiplies, arbitrary FADD chains, mismatched IPA forms, and stored 1/(2pi) products."""
+    (centre or exact EmitIpa pixel-offset form), while keeping directed .RZ for general multiplies, arbitrary FADD chains,
+    mismatched IPA forms and every 1/(2pi) product, the MUFU.SIN/COS pre-multiply included: games draw the same geometry with
+    several shaders and need the same rounding in each (OoT's debris pebbles drew white when a depth pre-pass kept .RZ and
+    its EQUAL colour pass did not)."""
     FMUL_TRIG_IMM_RZ = (0x000fe2000041c000, 0x3e22f98307067820)  # FMUL.FTZ.RZ R6, R7, 0x3e22f983
     FMUL_REG_RZ = (0x000fe2000041c000, 0x0000000807067220)       # FMUL.FTZ.RZ R6, R7, R8
     MUFU_SIN_R6 = (0x000fe20000000400, 0x0000000600067308)       # MUFU.SIN R6, R6
@@ -680,6 +682,7 @@ class NarrowFmulRz(Alu):
     MUFU_COS_R9_R6 = (0x000fe20000000000, 0x0000000600097308)    # MUFU.COS R9, R6
     FADD_R6_R8_R9 = (0x000fe20000010000, 0x0000000908067221)     # FADD.FTZ R6, R8, R9
     STORE_R8 = (STORE[0], 0x0000080809008388)                    # STS.U32 [R9 * 16 + 8], R8
+    MOV_R10_R6 = (0x000fe20000000f00, 0x00000006000a7202)        # MOV R10, R6: a copy nothing reads (dead until a later pass)
 
     # Fragment shader helpers (loc0 perspective, color0 RGBA in R0..R3)
     PS_SPH = struct.pack('<32I', *([0x000c5482] + [0] * 5 + [0x000000aa] + [0] * 11 + [0xf] + [0] * 13))
@@ -702,16 +705,24 @@ class NarrowFmulRz(Alu):
         self.assertIsNotNone(msl, log)
         return msl
 
-    def test_trig_premul_skips_software_rz(self):
+    def test_trig_premul_keeps_software_rz(self):
         msl = self.kept(self.FMUL_TRIG_IMM_RZ, self.MUFU_SIN_R6, srcs=(7,))
         self.assertIn('sin(', msl)
-        self.assertNotIn('2139095039u', msl)
+        self.assertIn('2139095039u', msl)
 
-    def test_trig_premul_shared_sin_cos_skips_software_rz(self):
+    def test_trig_premul_shared_sin_cos_keeps_software_rz(self):
         msl = self.kept(self.FMUL_TRIG_IMM_RZ, self.MUFU_SIN_R8_R6, self.MUFU_COS_R9_R6, self.FADD_R6_R8_R9, srcs=(7,))
         self.assertIn('sin(', msl)
         self.assertIn('cos(', msl)
-        self.assertNotIn('2139095039u', msl)
+        self.assertIn('2139095039u', msl)
+
+    def test_trig_premul_rounds_the_same_with_a_dead_copy(self):
+        # the narrowing this replaced looked at the product's uses before dead code was removed: a leftover register copy made the same
+        # FMUL.RZ round toward zero in one shader and to nearest in another (OoT's debris, mesh shaders e6df2f14 and bc9d26e2)
+        plain = self.kept(self.FMUL_TRIG_IMM_RZ, self.MUFU_SIN_R6, srcs=(7,))
+        copied = self.kept(self.FMUL_TRIG_IMM_RZ, self.MOV_R10_R6, self.MUFU_SIN_R6, srcs=(7,))
+        self.assertIn('2139095039u', plain)
+        self.assertIn('2139095039u', copied)
 
     def test_trig_literal_stored_keeps_software_rz(self):
         msl = self.kept(self.FMUL_TRIG_IMM_RZ, srcs=(7,))
@@ -762,7 +773,7 @@ class NarrowFmulRz(Alu):
                 + b''.join(inst(*waiting(i)) for i in (self.FMUL_TRIG_IMM_RZ, self.MUFU_SIN_R6, stg_r6))
                 + inst(*EXIT))
         msl = self.translate(code, nvn2_cs=[0, 1, 0, 0x20, 0])
-        self.assertNotIn('2139095039u', msl)
+        self.assertIn('2139095039u', msl)
         x = 1.25
         x_bits = struct.unpack('<I', struct.pack('<f', x))[0]
         out_bits = metal_kernel.run(msl, 'main0', [0, x_bits], 1, argument_buffer=True)[0]
@@ -837,6 +848,102 @@ class NarrowFmulRz(Alu):
                     self.assertEqual(len(vals), 256)
                     self.assertTrue(all(math.isfinite(v) for v in vals), f'non-finite pixel in {name}')
                     self.assertAlmostEqual(vals[8 * 16 + 8], expected, places=3)
+
+
+class AmpereFloat64(Alu):
+    """Ampere 64-bit float ALU (F2F 0x110, DADD 0x029, DMUL 0x028, DFMA 0x02b, DSETP 0x02a, FRND 0x113, F2I/I2F F64): TotK Switch 2 Edition (0400F2C0115B6001) hit 0x310
+    (F2F.F64.F32) in 185 shaders (issue #3696). Translated to FP64 IR and lowered to FP32 via DoubleToFloat for Metal; 32-bit F64 immediates supply the high double word."""
+    # Exact TotK Switch 2 Edition encodings from issue #3696: F2F.F64.F32 R38, R38 and F2F.F64.F32 R18, R19
+    TOTK_F2F_R38 = (0x000e220000201800, 0x0000002600267310)
+    TOTK_F2F_R18_R19 = (0x000e620000201800, 0x0000001300127310)
+
+    @staticmethod
+    def _alu(op9, form, rd=0, ra=0, rb=0, rc=0, imm=None, hi_extra=0):
+        lo = (op9 & 0x1ff) | ((form & 7) << 9) | (7 << 12) | ((rd & 0xff) << 16) | ((ra & 0xff) << 24)
+        if imm is not None:
+            lo |= (imm & 0xffffffff) << 32
+        else:
+            lo |= (rb & 0xff) << 32
+        hi = 0x000fe20000000000 | (rc & 0xff) | hi_extra
+        return (hi, lo)
+
+    @classmethod
+    def _f2f(cls, rd, rb=0, src_sz=2, dst_sz=3, form=1, imm=None, rnd=0):
+        op9 = 0x110 if (src_sz == 3 or dst_sz == 3) else 0x104
+        hi_extra = ((dst_sz & 3) << 11) | ((rnd & 3) << 14) | ((src_sz & 3) << 20)
+        return cls._alu(op9, form, rd=rd, rb=rb, imm=imm, hi_extra=hi_extra)
+
+    @classmethod
+    def _frnd64(cls, rd, rb, rnd=0):
+        return cls._alu(0x113, 1, rd=rd, rb=rb, hi_extra=(3 << 11) | ((rnd & 3) << 14) | (3 << 20))
+
+    @classmethod
+    def _f2i64(cls, rd, rb, src_sz=3, dst_sz=2, signed=True, rnd=3):
+        hi_extra = ((1 if signed else 0) << 8) | ((dst_sz & 3) << 11) | ((rnd & 3) << 14) | ((src_sz & 3) << 20)
+        return cls._alu(0x111, 1, rd=rd, rb=rb, hi_extra=hi_extra)
+
+    @classmethod
+    def _i2f64(cls, rd, rb, src_sz=2, dst_sz=3, signed=True, rnd=0):
+        hi_extra = ((1 if signed else 0) << 10) | ((dst_sz & 3) << 11) | ((rnd & 3) << 14) | ((src_sz & 3) << 20)
+        return cls._alu(0x112, 1, rd=rd, rb=rb, hi_extra=hi_extra)
+
+    def test_totk_f2f_f64_f32_encodings_translate_and_lower(self):
+        # Issue #3696 raw words: F2F.F64.F32 followed by F2F.F32.F64 to R6
+        for raw, src_r, pair_r in ((self.TOTK_F2F_R38, 38, 38), (self.TOTK_F2F_R18_R19, 19, 18)):
+            with self.subTest(src=src_r, pair=pair_r):
+                msl = self.kept(raw, self._f2f(6, pair_r, src_sz=3, dst_sz=2), srcs=(src_r,))
+                self.assertIn('FP64 lowered to FP32 (DoubleToFloat)', self.res.get('notes', []))
+                self.assertNotIn('double', msl)
+
+    def test_f2f_f32_f64_immediate_uses_high_word(self):
+        # F2F.F32.F64 R6, 0x40080000 (3.0 in IEEE-754 double high word): low word 0, high word 0x40080000
+        f2f_imm = self._f2f(6, form=4, imm=0x40080000, src_sz=3, dst_sz=2)
+        msl = self.kept(f2f_imm)
+        self.assertIn('FP64 lowered to FP32 (DoubleToFloat)', self.res.get('notes', []))
+        self.assertRegex(msl, r'int _\d+ = 0;\s+int _\d+ = 1074266112;')
+        self.assertNotIn('double', msl)
+
+    def test_f2f_half_double_conversions(self):
+        # F2F.F64.F16 R12, R7 -> F2F.F16.F64 R6, R12
+        msl = self.kept(self._f2f(12, 7, src_sz=1, dst_sz=3), self._f2f(6, 12, src_sz=3, dst_sz=1), srcs=(7,))
+        self.assertIn('FP64 lowered to FP32 (DoubleToFloat)', self.res.get('notes', []))
+        self.assertNotIn('double', msl)
+
+    def test_dadd_dmul_dfma_dsetp_translate_and_lower(self):
+        # Exact Jetson Orin hardware encodings for DADD R4, R4, R6 (slot C: rc=6, rb=0) and DMUL R4, R4, R6 (slot B: rb=6, rc=0)
+        dadd_orin = (0x0040520000000006, 0x0000000004047229)
+        dmul_orin = (0x0040520000000000, 0x0000000604047228)
+        dadd_imm = self._alu(0x029, 2, rd=4, ra=4, imm=0x3ff00000)   # DADD R4, R4, 1.0
+        dfma_rrr = self._alu(0x02b, 1, rd=4, ra=4, rb=6, rc=12)      # DFMA R4, R4, R6, R12
+        # DSETP.LT.AND P0, PT, R4, R6, PT (FComp.Lt = 1 at bits 76..79, BoolOp.And = 0 at 74..75, dst0=P0 at 81..83, dst1=PT at 84..86, accum=PT at 87..89)
+        dsetp = self._alu(0x02a, 1, ra=4, rb=6, hi_extra=(1 << 12) | (0 << 17) | (7 << 20) | (7 << 23))
+        sel_p0 = self._alu(0x007, 4, rd=6, ra=4, imm=0x3f800000, hi_extra=0 << 23)   # SEL R6, R4, 1.0f, P0
+        setup = (self._f2f(4, 10, src_sz=2, dst_sz=3), self._f2f(6, 11, src_sz=2, dst_sz=3), self._f2f(12, 14, src_sz=2, dst_sz=3))
+        for name, op in (('dadd_orin', dadd_orin), ('dadd_imm', dadd_imm), ('dmul_orin', dmul_orin), ('dfma_rrr', dfma_rrr)):
+            with self.subTest(op=name):
+                msl = self.kept(*setup, op, self._f2f(6, 4, src_sz=3, dst_sz=2), srcs=(10, 11, 14))
+                self.assertIn('FP64 lowered to FP32 (DoubleToFloat)', self.res.get('notes', []))
+                self.assertNotIn('double', msl)
+        msl = self.kept(*setup, dsetp, sel_p0, srcs=(10, 11, 14))
+        self.assertIn('FP64 lowered to FP32 (DoubleToFloat)', self.res.get('notes', []))
+        self.assertNotIn('double', msl)
+
+    def test_frnd64_f2i64_i2f64_double_forms(self):
+        # FRND.F64 (all four rounding modes), F2I.{S32,U32,S64}.F64, I2F.F64.{S32,U32,S64}
+        to_f64 = self._f2f(4, 10, src_sz=2, dst_sz=3)
+        to_f32 = self._f2f(6, 4, src_sz=3, dst_sz=2)
+        for rnd in range(4):
+            with self.subTest(frnd=rnd):
+                msl = self.kept(to_f64, self._frnd64(4, 4, rnd=rnd), to_f32, srcs=(10,))
+                self.assertNotIn('double', msl)
+        for dst_sz, signed in ((2, True), (2, False), (3, True)):
+            with self.subTest(f2i=(dst_sz, signed)):
+                msl = self.kept(to_f64, self._f2i64(6, 4, src_sz=3, dst_sz=dst_sz, signed=signed), srcs=(10,))
+                self.assertNotIn('double', msl)
+        for src_sz, signed in ((2, True), (2, False), (3, True)):
+            with self.subTest(i2f=(src_sz, signed)):
+                msl = self.kept(self._i2f64(4, 10, src_sz=src_sz, dst_sz=3, signed=signed), to_f32, srcs=(10, 11))
+                self.assertNotIn('double', msl)
 
 
 if __name__ == '__main__':
