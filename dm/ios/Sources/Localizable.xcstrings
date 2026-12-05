@@ -1600,13 +1600,13 @@
       }
     },
     "setting.DM_PSO_WARM_MAX.note": {
-      "comment": "Caps how many shaders prepare before the first frame, warming your device's list first and stopping early under memory pressure. Lower values save startup time and memory, with more shader compilation during play.",
+      "comment": "Caps how many shaders prepare before the first frame (your device's list warms first and memory limits still stop prewarm early even with No limit). Lower values save startup time and memory, with more shader compilation during play.",
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "限制首帧之前准备的着色器数量。优先准备本机列表中的着色器，内存紧张时会提前停止。数值越低，启动越快、占用内存越少，但游戏过程中要编译的着色器会更多。"
+            "value": "限制首帧之前准备的着色器数量（优先准备本机列表中的着色器；即使选择「不限」，内存不足时仍会提前停止）。数值越低，启动越快、占用内存越少，但游戏过程中要编译的着色器会更多。"
           }
         }
       }
@@ -1847,6 +1847,270 @@
           "stringUnit": {
             "state": "translated",
             "value": "FPS 计数器"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_L.label": {
+      "comment": "Left stick dead zone",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左摇杆死区"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_L.option.0": {
+      "comment": "Off",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_L.option.10": {
+      "comment": "10%",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10%"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_L.option.15": {
+      "comment": "15%",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15%"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_L.option.20": {
+      "comment": "20%",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20%"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_L.option.25": {
+      "comment": "25%",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "25%"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_L.option.30": {
+      "comment": "30%",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30%"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_L.option.40": {
+      "comment": "40%",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "40%"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_L.option.5": {
+      "comment": "5%",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5%"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_L.option.50": {
+      "comment": "50%",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50%"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_L.option.default": {
+      "comment": "Default",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_R.label": {
+      "comment": "Right stick dead zone",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右摇杆死区"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_R.option.0": {
+      "comment": "Off",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_R.option.10": {
+      "comment": "10%",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10%"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_R.option.15": {
+      "comment": "15%",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15%"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_R.option.20": {
+      "comment": "20%",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20%"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_R.option.25": {
+      "comment": "25%",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "25%"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_R.option.30": {
+      "comment": "30%",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30%"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_R.option.40": {
+      "comment": "40%",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "40%"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_R.option.5": {
+      "comment": "5%",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5%"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_R.option.50": {
+      "comment": "50%",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50%"
+          }
+        }
+      }
+    },
+    "setting.DM_STICK_DEADZONE_R.option.default": {
+      "comment": "Default",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认"
           }
         }
       }
