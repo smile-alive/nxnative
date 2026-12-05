@@ -816,6 +816,13 @@ check_t_zero_colour: RUN_ENV = MTL_DEBUG_LAYER=1
 t_clear_layers: t_clear_layers.m $(MTL_T_DEP)
 	clang $(CFLAGS) -fobjc-arc -o $@ t_clear_layers.m $(MTL_T_SRC) $(FW)
 check_t_clear_layers: RUN_ENV = MTL_DEBUG_LAYER=1
+t_dup_slot: t_dup_slot.m $(MTL_T_DEP)
+	clang $(CFLAGS) -fobjc-arc -o $@ t_dup_slot.m $(MTL_T_SRC) $(FW)
+.PHONY: check_t_dup_slot
+check_t_dup_slot: t_dup_slot
+	@for compiler in 0 1; do for enc in 0 1; do \
+	    DM_PSO_MTL4=$$compiler DM_NVN_ENC_THREAD=$$enc MTL_DEBUG_LAYER=1 ./t_dup_slot || exit $$?; \
+	done; done
 t_clear_tex: t_clear_tex.m $(MTL_T_DEP)
 	clang $(CFLAGS) -fobjc-arc -o $@ t_clear_tex.m $(MTL_T_SRC) $(FW)
 .PHONY: check_t_clear_tex
@@ -1005,6 +1012,13 @@ check_t_float_pad: RUN_ENV = MTL_DEBUG_LAYER=1
 t_default_attrib: t_default_attrib.m $(MTL_T_DEP)
 	clang $(CFLAGS) -fobjc-arc -o $@ t_default_attrib.m $(MTL_T_SRC) $(FW)
 check_t_default_attrib: RUN_ENV = MTL_DEBUG_LAYER=1
+# Attributes past their layout's stride (metal-tt's rule): overflowing strided streams use MTLBufferLayoutStrideDynamic, constant streams cover all their attributes.
+t_vertex_fit: t_vertex_fit.m $(MTL_T_DEP)
+	clang $(CFLAGS) -fobjc-arc -o $@ t_vertex_fit.m $(MTL_T_SRC) $(FW)
+.PHONY: check_t_vertex_fit
+check_t_vertex_fit: t_vertex_fit
+	MTL_DEBUG_LAYER=1 DM_NVN_ENC_THREAD=0 ./t_vertex_fit
+	MTL_DEBUG_LAYER=1 DM_NVN_ENC_THREAD=1 ./t_vertex_fit
 # Kept vertex conversions: kept from the second submission, equal to vconv_elem, dropped by a write to the source (game, host or GPU), left by a write beside it.
 t_vconv_keep: t_vconv_keep.m $(MTL_T_DEP)
 	clang $(CFLAGS) -fobjc-arc -o $@ t_vconv_keep.m $(MTL_T_SRC) $(FW)
@@ -1226,6 +1240,16 @@ check_t_ub_snap: t_ub_snap
 	MTL_DEBUG_LAYER=1 DM_NVN_UB_SNAP=2 DM_NVN_ENC_THREAD=1 ./t_ub_snap
 	MTL_DEBUG_LAYER=1 DM_NVN_UB_SNAP=1 DM_NVN_ENC_THREAD=1 ./t_ub_snap
 	MTL_DEBUG_LAYER=1 DM_NVN_UB_SNAP=0 DM_NVN_ENC_THREAD=1 ./t_ub_snap
+
+# Submit-time buffer-to-texture upload snapshots (DM_NVN_B2T_SNAP, issue #3711)
+t_b2t_snap: t_b2t_snap.m $(MTL_T_DEP)
+	clang $(CFLAGS) -fobjc-arc -o $@ t_b2t_snap.m $(filter-out ../nvn/hle_nvn.c,$(MTL_T_SRC)) $(FW)
+.PHONY: check_t_b2t_snap
+check_t_b2t_snap: t_b2t_snap
+	MTL_DEBUG_LAYER=1 DM_RES_CHECK=1 DM_NVN_B2T_SNAP=1 DM_NVN_ENC_THREAD=0 ./t_b2t_snap
+	MTL_DEBUG_LAYER=1 DM_RES_CHECK=1 DM_NVN_B2T_SNAP=1 DM_NVN_ENC_THREAD=1 ./t_b2t_snap
+	MTL_DEBUG_LAYER=1 DM_RES_CHECK=1 DM_NVN_B2T_SNAP=1 DM_NVN_UB_SNAP=0 DM_NVN_ENC_THREAD=1 ./t_b2t_snap
+	MTL_DEBUG_LAYER=1 DM_RES_CHECK=1 DM_NVN_B2T_SNAP=0 DM_NVN_ENC_THREAD=1 ./t_b2t_snap
 
 # Native Yaz0 decoder used by shader_split.py (dm/gfx/tools/yaz0.c): CPU test and exact-buffer ASan/UBSan target (also brings yaz0.c into lint_c.py compdb)
 t_yaz0: t_yaz0.c ../tools/yaz0.c
